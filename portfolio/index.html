@@ -2140,17 +2140,22 @@ function annualActualTotal(){
 function filteredFunds(){
   return DATA.funds.filter(f=>currentOwnerFilter==='ALL'||f.owner===currentOwnerFilter);
 }
+function getScopedCalcDashboardMetrics(){
+  const overall=window.__calcDashboardMetrics;
+  if(currentOwnerFilter==='ALL') return overall||null;
+  const owner=(window.__calcDashboardOwners||[]).find(x=>String(x.owner).trim()===String(currentOwnerFilter).trim());
+  return owner?{invested:owner.invested,value:owner.value,pnl:owner.pnl,returnPct:owner.returnPct}:null;
+}
 function renderSmartSummary(){
   const host=document.getElementById('smartSummary');
   if(host){
-    // Calc_Dashboard is an overall portfolio snapshot. Keep it independent
-    // from the owner filter used by the allocation chart above.
-    const m=window.__calcDashboardMetrics;
+    const m=getScopedCalcDashboardMetrics();
+    const scope=currentOwnerFilter==='ALL'?'ภาพรวมทั้งหมด':'รายบุคคล: '+currentOwnerFilter;
     const money=v=>v==null?'—':Number(v).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
     const tone=v=>Number(v)>0?'positive':Number(v)<0?'negative':'neutral';
     const metric=(label,value,kind='money')=>`<div class="owner-fund-metric"><small>${label}</small><strong class="${(kind==='pnl'||kind==='pct')?tone(value):''}">${value==null?'—':kind==='pct'?Number(value).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})+'%':money(value)}</strong></div>`;
     const metrics=(data)=>`<div class="owner-fund-metrics">${metric('เงินต้นสะสม',data?.invested)}${metric('มูลค่าปัจจุบัน',data?.value)}${metric('กำไร / ขาดทุน',data?.pnl,'pnl')}${metric('ผลตอบแทน',data?.returnPct==null?null:data.returnPct*100,'pct')}</div>`;
-    host.innerHTML=`<div class="owner-fund-summary-title">สรุปพอร์ตจาก Google Sheets (ภาพรวมทั้งหมด)</div>${m?metrics(m):'<div class="owner-fund-wait">รอข้อมูลจาก Calc_Dashboard</div>'}`;
+    host.innerHTML=`<div class="owner-fund-summary-title">สรุปพอร์ตจาก Google Sheets (${scope})</div>${m?metrics(m):'<div class="owner-fund-wait">ไม่พบข้อมูลของบุคคลนี้ใน Calc_Dashboard</div>'}`;
   }
   const funds=scopedFunds();
   const y=Number(selectedYear);
@@ -2754,7 +2759,8 @@ function calcDashNum(v){const n=Number(String(v??'').replace(/,/g,''));return Nu
 function calcDashMoney(v){const n=calcDashNum(v);return n===null?'—':n.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})+' บาท';}
 function renderCalcDashboard(metrics,allocation){
  const box=document.getElementById('calcDashboardMetrics');if(!box)return;
- const items=[['เงินต้นสะสม',metrics.invested],['มูลค่าพอร์ตปัจจุบัน',metrics.value],['กำไร / ขาดทุนสุทธิ',metrics.pnl],['ผลตอบแทนรวม',metrics.returnPct==null?null:metrics.returnPct*100,'%']];
+ const scoped=getScopedCalcDashboardMetrics()||(currentOwnerFilter==='ALL'?metrics:{invested:null,value:null,pnl:null,returnPct:null});
+ const items=[['เงินต้นสะสม',scoped.invested],['มูลค่าพอร์ตปัจจุบัน',scoped.value],['กำไร / ขาดทุนสุทธิ',scoped.pnl],['ผลตอบแทนรวม',scoped.returnPct==null?null:scoped.returnPct*100,'%']];
  const tones=['blue','green','coral','violet'];
  const icons=['฿','↗','⇅','%'];
  const valueTone=v=>v==null||!Number.isFinite(Number(v))||Number(v)===0?'calc-value-neutral':Number(v)>0?'calc-value-positive':'calc-value-negative';
@@ -2772,7 +2778,7 @@ async function refreshCalcDashboard(){
   const allocation=rows.slice(1).filter(r=>r[0]&&String(r[0]).toLowerCase()!=='total').map(r=>({label:r[0],value:calcDashNum(r[2]),share:calcDashNum(r[3])}));
   const owners={};fundRows.slice(1).forEach(r=>{const owner=String(r[0]||'').trim();if(!owner)return;const x=owners[owner]||(owners[owner]={owner,fundCount:0,invested:0,value:0,pnl:0});x.fundCount++;x.invested+=calcDashNum(r[5])||0;x.value+=calcDashNum(r[9])||0;x.pnl+=calcDashNum(r[10])||0;});
   const ownerList=Object.values(owners).map(x=>({...x,returnPct:x.invested?x.pnl/x.invested:null})).sort((a,b)=>b.invested-a.invested);
-  window.__calcDashboardMetrics=metrics;window.__calcDashboardOwners=ownerList;
+  window.__calcDashboardMetrics=metrics;window.__calcDashboardOwners=ownerList;window.__calcDashboardAllocation=allocation;
   renderCalcDashboard(metrics,allocation);renderSmartSummary();calcDashboardLastLoaded=Date.now();status.textContent='อัปเดตจาก Calc_Dashboard แล้ว • '+new Date().toLocaleString('th-TH')+' • อ่านอย่างเดียว';
  }catch(e){console.warn('Calc_Dashboard read-only load failed',e);status.textContent='อ่าน Calc_Dashboard ไม่สำเร็จ ตรวจสอบสิทธิ์บัญชี Google และการแชร์ชีตให้บัญชีที่เชื่อมต่อ';}
 }
@@ -2782,6 +2788,7 @@ function renderDashboard(){
   renderHero();
   renderAllocation();
   renderFilters();
+  renderCalcDashboard(window.__calcDashboardMetrics,window.__calcDashboardAllocation);
   renderSmartSummary();
   renderFundGroups();
 }
