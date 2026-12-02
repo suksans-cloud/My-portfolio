@@ -840,20 +840,31 @@ html,body{max-width:100%;overflow-x:hidden}
 .asset-allocation-panel .mat-foot{color:rgba(255,255,255,.78)}
 .asset-allocation-panel .mat-foot.warn{color:#FFD58A}
 .asset-allocation-panel .mat-note{color:rgba(255,255,255,.55)}
-.mtx-panel{margin-top:14px}.mtx-sub{font-size:12px;color:#7C8DA0;margin:2px 0 10px}
-.mtx-owner{border-top:1px solid #E7EEF4;padding:12px 0}
-.mtx-name{font-weight:700;color:#072340;margin-bottom:8px}
-.mtx-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
-.mtx-inputs label{display:block;font-size:10.5px;color:#7C8DA0;line-height:1.3}
-.mtx-inputs input,.mtx-inputs select{display:block;width:100%;margin-top:4px;height:38px;border:1px solid #D5DEE6;border-radius:10px;padding:0 8px;font-size:14px;font-family:inherit;color:#072340;background:#fff}
-.mtx-line{margin-top:12px}.mtx-lh{display:flex;justify-content:space-between;font-size:12.5px}.mtx-lh span{color:#7C8DA0}
-.mtx-bar{position:relative;height:9px;border-radius:99px;background:#E7EEF4;margin:6px 0;overflow:hidden}
+/* Module 10 — Tax deduction tracker: align typography, cards and spacing with the other portfolio modules */
+.mtx-panel{margin-top:14px;padding:16px 18px;border:1px solid var(--line,#E7EEF4);border-radius:18px;background:linear-gradient(145deg,#fff 0%,#F8FAFC 100%);box-shadow:0 8px 24px rgba(7,35,64,.055);color:var(--ink,#072340);font-family:inherit}
+.mtx-tax{margin:0}.mtx-tax>summary{cursor:pointer;font-weight:700;padding:2px 0 12px;font-size:16px;line-height:1.4;color:var(--ink,#072340)}
+.mtx-tax:not([open]){margin:0;padding:0}.mtx-tax:not([open])>summary{padding:2px 0;line-height:1.4}
+.mtx-tax-body{padding:12px 0 2px;border-top:1px solid var(--line,#E7EEF4)}
+.mtx-module-heading{display:flex;align-items:center;gap:11px;margin:0 0 12px}
+.mtx-module-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#DCEEFF,#E5F6F0);font-size:22px}
+.mtx-module-title{font-size:15px;font-weight:750;line-height:1.35;color:var(--ink,#072340)}
+.mtx-module-caption{font-size:12px;color:var(--ink-soft,#7C8DA0);line-height:1.5;margin-top:2px}
+.mtx-sub{font-size:13px;color:var(--ink-soft,#7C8DA0);margin:0 0 12px;line-height:1.55}
+.mtx-owner{border:1px solid var(--line,#E7EEF4);border-radius:14px;padding:14px;margin:12px 0;background:#fff;box-shadow:0 3px 12px rgba(7,35,64,.035)}
+.mtx-name{font-size:14px;font-weight:750;color:var(--ink,#072340);margin:0 0 12px}
+.mtx-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.mtx-inputs label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft,#5C6B74);line-height:1.45;min-width:0}
+.mtx-inputs input,.mtx-inputs select{box-sizing:border-box;display:block;width:100%;min-width:0;margin-top:6px;height:42px;border:1px solid var(--line,#D5DEE6);border-radius:11px;padding:0 10px;font-size:14px;font-family:inherit;color:var(--ink,#072340);background:#fff}
+.mtx-line{margin-top:15px;padding-top:12px;border-top:1px solid #EEF2F6}.mtx-lh{display:flex;justify-content:space-between;gap:8px;font-size:13px;line-height:1.45}.mtx-lh span{color:var(--ink-soft,#7C8DA0);text-align:right}
+.mtx-bar{position:relative;height:10px;border-radius:99px;background:#E7EEF4;margin:8px 0;overflow:hidden}
 .mtx-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}.mtx-bar .p{background:#BFD3E3}.mtx-bar .d{background:#3A6C93}
-.mtx-nums{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:#5C6B74}.mtx-nums b{color:#072340}
-.mtx-warn{color:#C24D63;font-weight:600}
-.mtx-save{margin-top:10px;background:#E8F5EE;color:#1F7A55;border-radius:12px;padding:8px 12px;font-size:12.5px}
-.mtx-set{margin-top:6px;border-top:1px solid #E7EEF4;padding-top:10px}.mtx-set>summary{cursor:pointer;font-size:12.5px;color:#5C6B74}
-.mtx-set .mtx-inputs{margin-top:10px}
+.mtx-nums{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink-soft,#5C6B74);line-height:1.5}.mtx-nums b{color:var(--ink,#072340);font-weight:750}
+.mtx-warn{color:#C24D63;font-weight:700}
+.mtx-save{margin-top:12px;background:#E8F5EE;color:#1F7A55;border:1px solid #D2EBDD;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5}
+.mtx-set{margin-top:12px;border:1px solid var(--line,#E7EEF4);border-radius:12px;padding:11px 12px;background:#F8FAFC}.mtx-set>summary{cursor:pointer;font-size:13px;font-weight:650;color:var(--ink,#5C6B74)}
+.mtx-set .mtx-inputs{margin-top:12px}
+@media(max-width:650px){.mtx-panel{padding:13px;border-radius:15px}.mtx-inputs{grid-template-columns:1fr 1fr;gap:9px}.mtx-owner{padding:12px}.mtx-tax>summary{font-size:15px}.mtx-lh{font-size:12px}.mtx-nums{gap:5px 10px}}
+@media(max-width:390px){.mtx-inputs{grid-template-columns:1fr}.mtx-module-icon{width:38px;height:38px;flex-basis:38px}}
   .finance-history-chart svg{width:100% !important;max-width:100% !important;}
   .finance-portfolio-history-stats{width:100%;max-width:100%;grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
 }
@@ -2396,9 +2407,10 @@ function renderTaxTracker(){
       ${saved>0?`<div class="mtx-save">ประหยัดภาษีโดยประมาณถ้าซื้อตามแผน ≈ <b>${baht0(saved)}</b></div>`:''}</div>`;
   }).join('');
   const settingsOpen=panel.querySelector('.mtx-set')?.open;
-  panel.innerHTML=`<details class="mat-box mtx-tax"><summary>สิทธิ์ลดหย่อนภาษี RMF / Thai ESG • ปีภาษี ${Y+543}</summary><div class="mtx-tax-body">
-    <div class="mtx-sub">คำนวณจากแผนลงทุนรายเดือนของปีนี้ (แถบเข้ม = ซื้อแล้วถึงเดือนนี้ แถบจาง = รวมแผนทั้งปี)</div>${blocks}
-    <details class="mtx-set"><summary>⚙️ เกณฑ์ที่ใช้คำนวณ (แก้ได้)</summary>
+  panel.innerHTML=`<details class="mtx-tax"><summary>💰 ลดหย่อนภาษี RMF / Thai ESG <small style="font-weight:500;color:var(--ink-soft,#7C8DA0)">ปีภาษี ${Y+543}</small></summary><div class="mtx-tax-body">
+    <div class="mtx-module-heading"><div class="mtx-module-icon" aria-hidden="true">🧾</div><div><div class="mtx-module-title">ติดตามสิทธิ์ลดหย่อนภาษี</div><div class="mtx-module-caption">สรุปแผนลงทุนและยอดซื้อจริง แยกตามบุคคล</div></div></div>
+    <div class="mtx-sub">คำนวณจากแผนลงทุนรายเดือนของปีนี้ • แถบเข้ม = ซื้อแล้วถึงเดือนนี้ • แถบจาง = รวมแผนทั้งปี</div>${blocks}
+    <details class="mtx-set"><summary>⚙️ เกณฑ์ที่ใช้คำนวณ (แก้ไขได้)</summary>
       <div class="mtx-inputs"><label>เพดาน % ของรายได้<input type="number" data-g="pct" value="${P.pct}"></label>
       <label>เพดาน RMF (รวมออมเกษียณอื่น)<input type="number" data-g="rmfCap" value="${P.rmfCap}"></label>
       <label>เพดาน Thai ESG<input type="number" data-g="esgCap" value="${P.esgCap}"></label></div>
