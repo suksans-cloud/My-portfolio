@@ -49,8 +49,154 @@
 .mbk-online-actions .mff-btn{min-height:34px;padding:6px 10px;font-size:12px}
 .mbk-online-actions a{font-size:12px;color:var(--primary);text-decoration:none}
 @media(min-width:760px){.mbk-online-results{grid-template-columns:repeat(2,minmax(0,1fr))}.mbk-online-card{min-height:128px}}
+
+/* Goodreads-inspired book discovery & cover-first shelves */
+.mbk-discovery-actions{display:grid;grid-template-columns:1.25fr 1fr;gap:9px;margin:12px 12px 16px}
+.mbk-import-primary,.mbk-import-secondary{border:0;border-radius:14px;padding:13px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.mbk-import-primary{background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(20,100,90,.12)}
+.mbk-import-secondary{background:var(--surface);color:var(--primary);border:1px solid var(--line)}
+.mbk-goodreads-shelf{margin-top:10px}
+.mbk-cover-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;padding:10px 2px 4px}
+.mbk-cover-card{min-width:0;text-align:left}
+.mbk-cover-tap{display:block;width:100%;aspect-ratio:2/3;padding:0;border:0;border-radius:9px;overflow:hidden;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,.10);cursor:pointer}
+.mbk-cover-img{width:100%;height:100%;object-fit:cover;display:block}
+.mbk-cover-placeholder{width:100%;height:100%;display:grid;place-content:center;gap:5px;color:var(--ink-soft);font-size:28px}
+.mbk-cover-placeholder small{font-size:10px}
+.mbk-cover-title{font-size:12px;line-height:1.35;font-weight:700;color:var(--ink);margin-top:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:32px}
+.mbk-cover-author{font-size:10.5px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.mbk-cover-tools{display:flex;gap:5px;margin-top:6px}
+.mbk-cover-tools button{border:1px solid var(--line);background:var(--surface);color:var(--primary);border-radius:8px;padding:5px 7px;font-size:10.5px}
+.mbk-cover-tools button:last-child{margin-left:auto;color:var(--ink-soft)}
+.mbk-import-help,.mbk-import-note{font-size:12px;line-height:1.65;color:var(--ink-soft);margin:8px 0}
+.mbk-market-buttons{display:flex;gap:8px;margin:10px 0 14px}
+.mbk-market-buttons button{flex:1;border:1px solid var(--line);border-radius:11px;padding:10px 6px;background:var(--surface);color:var(--primary);font:inherit;font-size:12px;font-weight:600}
+.mbk-import-label{display:block;font-size:12px;color:var(--ink-soft);margin:10px 0}
+.mbk-import-label input,.mbk-import-label select{display:block;width:100%;box-sizing:border-box;margin-top:5px;border:1px solid var(--line);border-radius:11px;padding:11px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px}
+.mbk-cover-preview{height:145px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;border:1px dashed var(--line);border-radius:12px;background:var(--surface);color:var(--ink-soft);font-size:25px;margin:10px 0}
+.mbk-cover-preview span{font-size:11px}
+.mbk-cover-preview img{height:100%;max-width:100%;object-fit:contain}
+.mbk-cover-upload-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.mbk-cover-upload-btn{border:1px solid var(--line);background:var(--surface);color:var(--primary);border-radius:10px;padding:9px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.mbk-cover-upload-hint{font-size:11px;color:var(--ink-soft)}
+.mbk-wish-card .cover{box-sizing:border-box}
+.mbk-wish-card .cover-placeholder{width:100%;aspect-ratio:2/3;display:grid;place-items:center;font-size:28px;border-radius:7px;background:var(--bg);color:var(--ink-soft)}
+.mbk-wish-card img.cover{height:auto;aspect-ratio:2/3}
+@media(min-width:480px){.mbk-cover-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 13px}}
+.mbk-wish-viewbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 12px}
+.mbk-view-toggle{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);padding:3px;border-radius:11px}
+.mbk-view-toggle button{border:0;border-radius:8px;background:transparent;color:var(--ink-soft);padding:7px 10px;font:inherit;font-size:12px}
+.mbk-view-toggle button.active{background:var(--primary);color:#fff}
+.mbk-wish-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 9px;margin:8px 0 14px}
+.mbk-wish-card{min-width:0;position:relative;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--surface)}
+.mbk-wish-card .cover{width:100%;aspect-ratio:2/3;display:block;object-fit:cover;border-radius:7px;background:var(--bg)}
+.mbk-wish-card .ctitle{font-size:12px;line-height:1.35;font-weight:700;margin-top:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:31px}
+.mbk-wish-card .cauthor{font-size:10.5px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
+.mbk-wish-card .cmeta{font-size:10px;color:var(--ink-faint);margin-top:3px}
+.mbk-wish-card .w-acts{display:flex;gap:4px;margin-top:7px}.mbk-wish-card .w-acts button{flex:1;min-width:0}
+.mbk-book-extra{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mbk-book-extra label{display:block;font-size:12px;color:var(--ink-soft)}
+.mbk-book-extra input{width:100%;box-sizing:border-box;margin-top:4px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px}
+@media(min-width:480px){.mbk-wish-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Compact bookshelf controls and consistent views across all three reading shelves */
+.mff-search-wrap{min-height:42px!important;padding:7px 10px!important;gap:7px!important;margin:8px 12px 10px!important;border-radius:12px!important}
+.mff-search-wrap svg{width:18px!important;height:18px!important;flex:0 0 18px}
+.mff-search-input{font-size:13px!important;min-height:28px!important;padding:2px 0!important}
+.mbk-search-submit{padding:6px 9px!important;font-size:11px!important;border-radius:8px!important}
+.mbk-discovery-actions{gap:7px;margin:7px 12px 9px;grid-template-columns:1.15fr 1fr}
+.mbk-import-primary,.mbk-import-secondary{padding:9px 8px;font-size:11.5px;border-radius:11px;min-height:42px}
+.mbk-goal{display:flex;align-items:center;justify-content:flex-end;padding:0!important;margin:0 12px 10px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.mbk-goal-set{padding:5px 9px!important;font-size:11px!important;border-radius:9px!important;min-height:30px}
+.mbk-goal-top,.mbk-goal-num,.mbk-bar.big,.mbk-goal .mbk-hint{display:none!important}
+.mbk-shelf-viewbar{display:flex;justify-content:flex-end;margin:5px 0 8px}
+.mbk-shelf-viewbar .mbk-view-toggle button{padding:5px 8px;font-size:10.5px}
+.mbk-shelf-list{display:flex;flex-direction:column;gap:7px;margin:8px 0 12px}
+.mbk-shelf-list .mbk-cover-card{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px 10px;align-items:start;padding:8px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.mbk-shelf-list .mbk-cover-tap{grid-row:1/4;width:54px;height:78px;aspect-ratio:auto;border-radius:6px;box-shadow:none}
+.mbk-shelf-list .mbk-cover-title{margin:0;min-height:0;font-size:12.5px}
+.mbk-shelf-list .mbk-cover-author{font-size:11px;white-space:normal;line-height:1.35}
+.mbk-shelf-list .mbk-cover-tools{grid-column:2;margin:0;align-self:end}
+.mbk-shelf-list .mbk-cover-tools button{padding:4px 8px;font-size:10.5px}
+.mbk-shelf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;padding:5px 0 10px}
+.mbk-shelf-grid .mbk-cover-card{padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.mbk-shelf-grid .mbk-cover-tap{box-shadow:none;border-radius:6px}
+.mbk-shelf-grid .mbk-cover-title{font-size:11px;min-height:29px;margin-top:5px}
+.mbk-shelf-grid .mbk-cover-tools{gap:3px;margin-top:5px}
+.mbk-shelf-grid .mbk-cover-tools button{font-size:9.5px;padding:4px 5px}
+@media(min-width:480px){.mbk-shelf-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <style id="mff-no-flash">html{overscroll-behavior-y:contain;touch-action:manipulation}button,a,[role=button],.back{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}button,[role=button],.back,.hm-menu a{-webkit-user-select:none;user-select:none}</style><script src="../icon-system.js"></script><link rel="stylesheet" href="../apple-ui.css">
+<style>.mff-search-wrap{gap:8px}.mbk-search-submit{flex:0 0 auto;border:0;border-radius:10px;background:var(--primary);color:#fff;padding:8px 12px;font:600 12px 'Noto Sans Thai',sans-serif;cursor:pointer;white-space:nowrap}</style>
+<style id="mff-bk-apple-v1">
+/* ช่องค้นหา + ปุ่มค้นหา: อยู่ในกรอบเดียวกัน สูงเท่าปุ่มอื่น (42px) ไม่ล้นแถว */
+html body .mff-search-wrap{display:flex!important;align-items:center;gap:8px!important;height:42px;min-height:42px!important;padding:0 4px 0 12px!important;margin:8px 12px 10px!important;border:1.5px solid var(--line);border-radius:12px!important;background:var(--surface);box-sizing:border-box;position:relative}
+html body .mff-search-wrap>svg{position:static!important;transform:none!important;flex:0 0 18px;width:18px!important;height:18px!important;color:var(--ink-faint)}
+html body .mff-search-wrap .mff-search-input{flex:1 1 auto;min-width:0;width:auto!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;min-height:0!important;height:100%;font-size:14px!important;text-overflow:ellipsis}
+html body .mff-search-wrap .mbk-search-submit{flex:0 0 auto;height:32px;padding:0 14px!important;border-radius:9px!important;font-size:13px!important;line-height:1;background:var(--a-accent,var(--primary))!important;color:#fff!important}
+
+/* ให้เข้ากับ Apple UI ของแอปอื่น: การ์ดไม่มีขอบ, ปุ่มหลักสี accent, ปุ่มรองพื้นเทา, ไอคอน SVG */
+html body .mff-shelf{border:0!important;border-radius:20px!important;box-shadow:var(--shadow-card,0 1px 3px rgba(0,0,0,.06))!important}
+html body .mbk-import-primary,html body .mbk-view-toggle button.active{background:var(--a-accent,var(--primary))!important;color:#fff!important;box-shadow:none!important}
+html body .mbk-import-secondary{background:var(--a-fill,rgba(118,118,128,.12))!important;color:var(--a-accent,var(--primary))!important;border:0!important}
+html body .mbk-view-toggle{border:0!important;background:var(--a-fill,rgba(118,118,128,.12))!important}
+html body .mbk-view-toggle button:not(.active){color:var(--ink-soft)}
+html body .mbk-goal{border-color:var(--a-accent,var(--primary))!important;color:var(--a-accent,var(--primary))!important}
+.bkic{width:14px;height:14px;vertical-align:-2px;margin-right:2px}
+
+/* ปุ่มอ่าน/ดาวน์โหลด PDF + หน้าอ่านในแอป */
+html body .mbk-cover-tools.has-file{flex-wrap:wrap}
+html body .mbk-cover-tools .b-read{flex:1 1 0;min-width:0;background:var(--a-accent,var(--primary))!important;color:#fff!important}
+html body .mbk-cover-tools .b-dl{flex:0 0 30px;padding:0!important}
+html body .mbk-shelf-grid .mbk-cover-tools.has-file .b-read{flex:1 0 calc(100% - 36px)}
+html body .mbk-shelf-grid .mbk-cover-tools.has-file .b-detail{flex:1 1 0;min-width:0}
+html body .mbk-shelf-grid .mbk-cover-tools.has-file .b-del{flex:0 0 30px;margin-left:0!important}
+html body .mbk-shelf-list .mbk-cover-tools.has-file{flex-wrap:nowrap}
+html body .mbk-shelf-list .mbk-cover-tools.has-file .b-read{flex:0 0 auto;padding:0 12px!important}
+html body .mbk-shelf-list .mbk-cover-tools.has-file .b-detail{flex:0 1 auto;padding:0 10px!important;font-size:12px}
+html body .mbk-shelf-list .mbk-cover-tools.has-file .b-del{margin-left:auto!important;flex:0 0 30px}
+.mbk-reader{position:fixed;inset:0;z-index:100000;background:#111;display:flex;flex-direction:column}
+.mbk-reader-bar{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;background:var(--surface,#fff);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.mbk-reader-bar b{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.mbk-reader-x,.mbk-reader-act{flex:0 0 auto;border:0;border-radius:9px;min-height:34px;padding:0 10px;background:var(--a-fill,rgba(118,118,128,.12));color:var(--a-accent,var(--primary));font:600 12px inherit;display:inline-flex;align-items:center;text-decoration:none}
+.mbk-reader-frame{flex:1;width:100%;border:0;background:#fff}
+.mbk-reader-hint{padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));font-size:11px;color:#bbb;background:#1b1b1b;text-align:center}
+.mbk-migrate{display:flex;align-items:center;gap:10px;margin:0 12px 12px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--a-accent,var(--primary)) 10%,transparent)}
+.mbk-migrate>div{flex:1;min-width:0}.mbk-migrate b{display:block;font-size:12.5px;color:var(--ink)}.mbk-migrate small{display:block;font-size:11px;color:var(--ink-soft);margin-top:1px;line-height:1.35}
+.mbk-migrate button{flex:0 0 auto;border:0;border-radius:10px;padding:0 14px;min-height:34px;background:var(--a-accent,var(--primary));color:#fff;font:600 12.5px inherit}
+
+/* Wish List ใช้รูปแบบเดียวกับชั้นหนังสืออื่น (รายการ/ปกหนังสือ) + ปุ่มแบบเดียวกันทุกชั้น */
+html body .mbk-shelf-list .mbk-cover-card,html body .mbk-shelf-grid .mbk-cover-card{border:0!important;background:color-mix(in srgb,var(--ink) 4.5%,transparent)!important;border-radius:14px!important}
+html body .mbk-cover-tap{border-radius:9px!important}
+html body .mbk-cover-tools{align-items:center}
+html body .mbk-cover-tools button{border:0!important;background:var(--a-fill,rgba(118,118,128,.12))!important;color:var(--a-accent,var(--primary))!important;border-radius:9px!important;font-weight:600;min-height:28px;display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1}
+html body .mbk-cover-tools button:last-child:not(.w-edit){color:var(--ink-soft)!important}
+html body .mbk-wish-cov .mbk-cover-tools button{margin-left:0!important}
+/* ชื่อ 2 บรรทัด + ผู้แต่ง 1 บรรทัด ล็อกความสูงให้ทุกการ์ดเท่ากัน */
+html body .mbk-wish-cov .mbk-cover-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+html body .mbk-wish-cov .mbk-cover-author{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+/* โหมดปกหนังสือ: เหลือแต่ไอคอน ✓ ✎ × อยู่แถวเดียว ไม่มีปุ่มรายละเอียด (แตะที่ปกเพื่อเปิด) */
+html body .mbk-shelf-grid .mbk-wish-cov .mbk-cover-title{min-height:2.6em}
+html body .mbk-shelf-grid .mbk-wish-cov .mbk-cover-author{min-height:1.3em}
+html body .mbk-shelf-grid .mbk-wish-cov .mbk-cover-tools{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}
+html body .mbk-shelf-grid .mbk-wish-cov .w-detail,html body .mbk-shelf-grid .mbk-wish-cov .lbl{display:none!important}
+html body .mbk-shelf-grid .mbk-wish-cov .mbk-cover-tools button{padding:0!important;min-width:0;min-height:30px;font-size:15px}
+html body .mbk-shelf-grid .mbk-wish-cov .w-buy{order:1}
+html body .mbk-shelf-grid .mbk-wish-cov .w-edit{order:2}
+html body .mbk-shelf-grid .mbk-wish-cov .w-del{order:3}
+/* โหมดรายการ: 4 ปุ่มอยู่แถวเดียวพอดี */
+html body .mbk-shelf-list .mbk-wish-cov .mbk-cover-tools{display:flex!important;flex-wrap:nowrap!important;gap:5px}
+html body .mbk-shelf-list .mbk-wish-cov .mbk-cover-tools button{font-size:11px;padding:0 8px!important;min-height:30px;white-space:nowrap;min-width:0}
+html body .mbk-shelf-list .mbk-wish-cov .w-detail{order:1;flex:0 1 auto}
+html body .mbk-shelf-list .mbk-wish-cov .w-buy{order:2;flex:0 1 auto}
+html body .mbk-shelf-list .mbk-wish-cov .w-edit{order:3;flex:0 1 auto}
+html body .mbk-shelf-list .mbk-wish-cov .w-del{order:4;flex:0 0 30px;margin-left:auto!important;padding:0!important;font-size:15px}
+html body .mbk-wish-cov .w-del{color:var(--a-neg,#E0303F)!important}
+html body .mbk-wish-cov .w-buy{color:var(--a-pos,#1E9E4A)!important;background:color-mix(in srgb,var(--a-pos,#1E9E4A) 14%,transparent)!important}
+html body .mbk-wish-cov .w-buy.undo{color:var(--ink-soft)!important;background:var(--a-fill,rgba(118,118,128,.12))!important}
+html body .mbk-cover-tools .bkic{width:13px;height:13px;margin:0;flex:none}
+html body .mbk-online-search{margin:8px 12px 0!important;padding:12px 14px!important;border:0!important;border-radius:20px!important;background:var(--surface);box-shadow:var(--shadow-card,0 1px 3px rgba(0,0,0,.06))!important;box-sizing:border-box}
+html body .mbk-online-search h3{margin:2px 0 6px!important;font-size:14.5px}
+html body #refreshBookSearch{border:0!important;background:var(--a-fill,rgba(118,118,128,.12))!important;color:var(--a-accent,var(--primary))!important}
+</style>
 </head>
 <body>
 
@@ -98,7 +244,7 @@ const SEARCH_CACHE_KEY='mff_bookshelf_search_cache_v2';
 const BOOK_META_CACHE_KEY='mff_bookshelf_meta_cache_v1';
 const TAB='BookshelfItems';
 const WISH_KEY='mff_wishlist_cache_v1', WISH_DIRTY='mff_sync_dirty_v1_wishlist';
-const HEADERS=['ID','Title','Status','DriveFileId','DriveFileName','MimeType','Size','WebViewLink','AddedAt','UpdatedAt','Progress','Borrower','DueDate','FinishedAt'];
+const HEADERS=['ID','Title','Status','DriveFileId','DriveFileName','MimeType','Size','WebViewLink','AddedAt','UpdatedAt','Progress','Borrower','DueDate','FinishedAt','CoverURL','SourceURL','Author','Publisher','PageCount','ISBN','MyRating'];
 
 let sheetsToken=null, sheetsTokenExpiresAt=0, sheetsClient=null;
 let driveToken=null, driveTokenExpiresAt=0, driveClient=null;
@@ -112,6 +258,8 @@ let onlineSearchMessage='';
 let onlineSearchBusy=false;
 let lastBookSearchTerm='';
 let searchTimer=null;
+let searchRequestId=0;
+const BOOK_SEARCH_DEBOUNCE_MS=1300;
 let selectedFileIds=new Set();
 
 function getGoogleClientId(){return localStorage.getItem('google_client_id')||'';}
@@ -214,7 +362,7 @@ function mergeById(localList, remoteList){
   return Array.from(map.values());
 }
 async function pullBooks(force){
-  const j=await sheetsApi(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/${TAB}!A:N`);
+  const j=await sheetsApi(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/${TAB}!A:U`);
   const rows=(j.values||[]).slice(1);
   const remote=rows.filter(r=>r[0]).map(r=>({id:r[0],title:r[1]||'',status:r[2]||'queued',driveFileId:r[3]||'',driveFileName:r[4]||'',mimeType:r[5]||'',size:r[6]||'',webViewLink:r[7]||'',addedAt:r[8]||'',updatedAt:r[9]||'',...bookExtras(r)}));
   if(force){ books=remote; saveCache(); return; }
@@ -225,9 +373,9 @@ async function pullBooks(force){
   if(needsPushBack) await pushBooks();
 }
 async function pushBooks(){
-  const values=[HEADERS].concat(books.map(b=>[b.id,b.title,b.status,b.driveFileId,b.driveFileName,b.mimeType,b.size,b.webViewLink,b.addedAt,b.updatedAt,b.progress||'',b.borrower||'',b.dueDate||'',b.finishedAt||'']));
+  const values=[HEADERS].concat(books.map(b=>[b.id,b.title,b.status,b.driveFileId,b.driveFileName,b.mimeType,b.size,b.webViewLink,b.addedAt,b.updatedAt,b.progress||'',b.borrower||'',b.dueDate||'',b.finishedAt||'',b.cover||'',b.sourceUrl||'',b.author||'',b.publisher||'',b.pages||'',b.isbn||'',b.rating||'']));
   await ensureBookshelfTab();
-  await sheetsApi(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/${TAB}!A:N:clear`,{method:'POST',body:'{}'});
+  await sheetsApi(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/${TAB}!A:U:clear`,{method:'POST',body:'{}'});
   await sheetsApi(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/${TAB}!A1?valueInputOption=USER_ENTERED`,{method:'PUT',body:JSON.stringify({range:`${TAB}!A1`,majorDimension:'ROWS',values})});
 }
 async function syncSave(){
@@ -419,7 +567,7 @@ function onlineBookCardHtml(b,i){
       ${b.isbn?`<div class="mbk-online-meta">ISBN: ${esc(b.isbn)}</div>`:''}
       ${b.pages?`<div class="mbk-online-meta">${esc(b.pages)} หน้า</div>`:''}
       <div class="mbk-online-source">แหล่งข้อมูล: ${esc(b.source)}</div>
-      <div class="mbk-online-actions"><button type="button" class="mff-btn mff-btn-primary" data-save-online="${i}">＋ เก็บเข้าคลัง</button>
+      <div class="mbk-online-actions"><button type="button" class="mff-btn mff-btn-primary" data-save-online="${i}">+ เก็บเข้าคลัง</button>
       ${b.link?`<a href="${esc(b.link)}" target="_blank" rel="noopener">รายละเอียด ↗</a>`:''}</div>
     </div></article>`;
 }
@@ -464,9 +612,10 @@ function saveOnlineBookToWish(index){
 }
 
 async function doSearch(term,force=false){
+  const requestId=++searchRequestId;
   lastBookSearchTerm=String(term||'');
   const key=normalizeSearchTerm(term);
-  if(!key){ searchResults=[]; onlineBookResults=[]; selectedFileIds.clear(); renderSearchView(); return; }
+  if(!key){ searchResults=[]; onlineBookResults=[]; selectedFileIds.clear(); onlineSearchBusy=false; renderSearchView(); return; }
   onlineSearchBusy=true; onlineSearchMessage='กำลังค้นหาฐานข้อมูลหนังสือออนไลน์...';
   searchResults=[]; onlineBookResults=[]; renderSearchView();
   const cache=loadSearchCache();
@@ -475,15 +624,19 @@ async function doSearch(term,force=false){
     const ok=await ensureDriveAccess();
     if(!ok) return;
     const found=await driveQuickSearch(term);
+    if(requestId!==searchRequestId) return;
     searchResults=found; cache[key]={results:found,fetchedAt:new Date().toISOString()}; saveSearchCache(cache);
   })().catch(e=>{ console.warn('Drive search:',e); });
   const onlineTask=(async()=>{
     try{
-      onlineBookResults=await searchThaiOnlineBooks(term);
+      const foundOnline=await searchThaiOnlineBooks(term);
+      if(requestId!==searchRequestId) return;
+      onlineBookResults=foundOnline;
       onlineSearchMessage=onlineBookResults.length?'พบหนังสือจากฐานข้อมูลออนไลน์':'ยังไม่พบในฐานข้อมูลหนังสือออนไลน์';
-    }catch(e){ onlineSearchMessage='ค้นฐานข้อมูลออนไลน์ไม่สำเร็จ • ลองใช้ลิงก์ค้นหาร้านหนังสือไทยด้านล่าง'; }
+    }catch(e){ if(requestId===searchRequestId) onlineSearchMessage='ค้นฐานข้อมูลออนไลน์ไม่สำเร็จ • ลองใช้ลิงก์ค้นหาร้านหนังสือไทยด้านล่าง'; }
   })();
   await Promise.all([driveTask,onlineTask]);
+  if(requestId!==searchRequestId) return;
   onlineSearchBusy=false;
   renderSearchView();
 }
@@ -508,6 +661,27 @@ async function downloadDriveFile(file, btnEl){
   btnEl?.classList.remove('loading');
 }
 
+
+/* ===================== เปิดอ่าน PDF จาก Google Drive ในแอป ===================== */
+function bookDriveId(b){
+  if(b&&b.driveFileId) return b.driveFileId;
+  const m=/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/.exec((b&&(b.webViewLink||b.sourceUrl))||'');
+  return m?m[1]:'';
+}
+function bookHasFile(b){ return !!bookDriveId(b); }
+function closeBookReader(){ document.getElementById('mbkReader')?.remove(); document.documentElement.style.overflow=''; }
+function openBookReader(id){
+  const b=books.find(x=>x.id===id); if(!b) return;
+  const fid=bookDriveId(b); if(!fid){ toast('เล่มนี้ไม่มีไฟล์แนบจาก Google Drive'); return; }
+  closeBookReader();
+  const view=b.webViewLink&&/^https:\/\/drive\.google\.com\//.test(b.webViewLink)?b.webViewLink:`https://drive.google.com/file/d/${fid}/view`;
+  const el=document.createElement('div'); el.id='mbkReader'; el.className='mbk-reader';
+  el.innerHTML=`<div class="mbk-reader-bar"><button type="button" class="mbk-reader-x" aria-label="ปิด">✕</button><b>${esc(b.title||'')}</b><a href="${esc(view)}" target="_blank" rel="noopener" class="mbk-reader-act">เปิดใน Drive ↗</a><button type="button" class="mbk-reader-act" id="mbkReaderDl">⬇️</button></div><iframe class="mbk-reader-frame" src="https://drive.google.com/file/d/${encodeURIComponent(fid)}/preview" allow="autoplay" title="อ่าน ${esc(b.title||'')}"></iframe><div class="mbk-reader-hint">ถ้าหน้าอ่านว่างเปล่า ให้กด “เปิดใน Drive ↗” (ต้องล็อกอิน Google ในเบราว์เซอร์เดียวกัน)</div>`;
+  document.body.appendChild(el); document.documentElement.style.overflow='hidden';
+  el.querySelector('.mbk-reader-x').onclick=closeBookReader;
+  el.querySelector('#mbkReaderDl').onclick=e=>downloadDriveFile({id:fid,name:b.driveFileName||b.title||'book.pdf',mimeType:b.mimeType||''},e.currentTarget);
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeBookReader(); });
 /* ===================== rendering ===================== */
 /* ===================== Wish List ประจำปี: รอซื้อ / ซื้อแล้ว ===================== */
 function loadWish(){ try{ const a=JSON.parse(localStorage.getItem(WISH_KEY)||'[]'); wishes=Array.isArray(a)?a:[]; }catch(e){ wishes=[]; } }
@@ -525,20 +699,42 @@ function wishRow(w){
     </div>
   </div>`;
 }
-function renderWish(){
-  const list=wishes.slice();
-  const want=list.filter(w=>w.status!=='bought'), got=list.filter(w=>w.status==='bought');
-  return `<div class="mff-shelf" id="wishCard">
-    <div class="mff-shelf-head"><h4>🛒 Wish List <span class="count">${list.length}</span></h4>
-      <button class="mff-shelf-add" id="wishAdd">+ เพิ่มเล่มที่อยากซื้อ</button></div>
-    <div style="text-align:right;margin:-2px 0 6px"><button type="button" id="bookKeyBtn" style="border:0;background:transparent;color:var(--ink-faint);font-size:11.5px;text-decoration:underline;padding:4px">⚙ API key ค้นหนังสือ${(()=>{try{return localStorage.getItem('google_books_api_key')?' (ตั้งแล้ว ✓)':''}catch(e){return ''}})()}</button></div>
-    ${list.length?`<button type="button" id="wishFetchAll" class="mff-btn mff-btn-ghost" style="width:100%;margin:0 0 10px;min-height:38px;font-size:12.5px">📚 ดึงรายละเอียดหนังสือทุกเล่ม (${list.filter(x=>!(loadInfo()[x.id]||{}).title).length} เล่มที่ยังไม่มี)</button>`:''}
-    <div class="mbk-hint" style="margin:0 0 4px;font-weight:700;color:var(--ink-soft)">หนังสือที่อยากได้ (${want.length})</div>
-    ${want.length?want.map(wishRow).join(''):'<div class="mff-shelf-empty">ยังไม่มีหนังสือที่อยากได้</div>'}
-    <div class="mbk-hint" style="margin:12px 0 4px;font-weight:700;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:10px">หนังสือที่ซื้อแล้ว (${got.length})</div>
-    ${got.length?got.map(wishRow).join(''):'<div class="mff-shelf-empty">ยังไม่มีหนังสือที่ซื้อแล้ว</div>'}
-  </div>`;
+function renderWishCard(w){
+  const d=loadInfo()[w.id]||{}, cover=d.cover||w.cover||'';
+  const bought=w.status==='bought', id=esc(w.id);
+  const author=d.authors||w.author||'';
+  const meta=[d.publisher||'', d.pages?d.pages+' หน้า':''].filter(Boolean).join(' · ');
+  const bmeta=bought&&w.boughtAt?'ซื้อเมื่อ '+bkFmtDate(String(w.boughtAt).slice(0,10)):'';
+  const S='class="bkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+  const icBuy=bought?`<svg ${S}><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>`:`<svg ${S}><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`;
+  const icEdit=`<svg ${S} stroke-width="2.1"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/></svg>`;
+  return `<article class="mbk-cover-card mbk-wish-cov" data-wid="${id}">
+    <button class="mbk-cover-tap" type="button" data-wopen="${id}" aria-label="รายละเอียด ${esc(w.title)}">
+      ${cover?`<img class="mbk-cover-img" src="${esc(cover)}" alt="ปก ${esc(w.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:''}
+      <span class="mbk-cover-placeholder" style="${cover?'display:none':''}">📚<small>เพิ่มรูปปก</small></span>
+    </button>
+    <div class="mbk-cover-title">${esc(d.title||w.title)}</div>
+    ${author?`<div class="mbk-cover-author">${esc(author)}</div>`:''}
+    <div class="mbk-cover-tools"><button type="button" class="w-detail" data-wopen="${id}">รายละเอียด</button><button type="button" class="w-del" data-wdel="${id}" aria-label="ลบ">×</button><button type="button" class="w-buy${bought?' undo':''}" data-wbuy="${id}" aria-label="${bought?'ย้อนกลับเป็นรอซื้อ':'ทำเครื่องหมายว่าซื้อแล้ว'}">${icBuy}<span class="lbl">${bought?'ย้อนกลับ':'ซื้อแล้ว'}</span></button><button type="button" class="w-edit" data-wedit="${id}" aria-label="แก้ไข">${icEdit}<span class="lbl">แก้ไข</span></button></div>
+  </article>`;
 }
+function renderWishGroup(arr,label,mode){
+  const bought=label==='หนังสือที่ซื้อแล้ว';
+  let body='';
+  if(!arr.length) body='<div class="mff-shelf-empty">ยังไม่มีหนังสือในหมวดนี้</div>';
+  else body=`<div class="${mode==='grid'?'mbk-shelf-grid':'mbk-shelf-list'}">${arr.map(renderWishCard).join('')}</div>`;
+  return `<div class="mbk-hint" style="margin:10px 0 4px;font-weight:700;color:var(--ink-soft);${bought?'border-top:1px dashed var(--line);padding-top:10px':''}">${label} (${arr.length})</div>${body}`;
+}
+function renderWish(){
+  const list=wishes.slice(), want=list.filter(w=>w.status!=='bought'), got=list.filter(w=>w.status==='bought');
+  let mode='list';try{mode=localStorage.getItem('mbk_wishlist_view')||'list';}catch(e){}
+  return `<div class="mff-shelf" id="wishCard"><div class="mff-shelf-head"><h4>🛒 Wish List <span class="count">${list.length}</span></h4><button class="mff-shelf-add" id="wishAdd">+ เพิ่มเล่มที่อยากซื้อ</button></div>
+    <div style="text-align:right;margin:-2px 0 6px"><button type="button" id="bookKeyBtn" style="border:0;background:transparent;color:var(--ink-faint);font-size:11.5px;text-decoration:underline;padding:4px">⚙️ API key ค้นหนังสือ${(()=>{try{return localStorage.getItem('google_books_api_key')?' (ตั้งแล้ว ✓)':''}catch(e){return ''}})()}</button></div>
+    <div class="mbk-wish-viewbar"><span class="mbk-hint">เลือกรูปแบบแสดงหนังสือ</span><div class="mbk-view-toggle"><button type="button" data-wview="list" class="${mode==='list'?'active':''}"><svg class="bkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg> รายการ</button><button type="button" data-wview="grid" class="${mode==='grid'?'active':''}"><svg class="bkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg> ปกหนังสือ</button></div></div>
+    ${list.length?`<button type="button" id="wishFetchAll" class="mff-btn mff-btn-ghost" style="width:100%;margin:0 0 10px;min-height:38px;font-size:12.5px">📚 ดึงรายละเอียดหนังสือทุกเล่ม (${list.filter(x=>!(loadInfo()[x.id]||{}).title).length} เล่มที่ยังไม่มี)</button>`:''}
+    ${renderWishGroup(want,'หนังสือที่อยากได้',mode)}${renderWishGroup(got,'หนังสือที่ซื้อแล้ว',mode)}</div>`;
+}
+
 function openWishModal(id){
   const w=id?wishes.find(x=>x.id===id):null; if(id&&!w) return;
   modal(w?'แก้ไขรายการ':'เพิ่มหนังสือที่อยากซื้อ', `<div class="mbk-form">
@@ -570,7 +766,7 @@ function normBook(it){
   return { gid:it.id||'', title:v.title||'', subtitle:v.subtitle||'', authors:(v.authors||[]).join(', '),
     publisher:v.publisher||'', published:v.publishedDate||'', pages:v.pageCount||'', lang:v.language||'',
     desc:String(v.description||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(),
-    cover:img.replace(/^http:/,'https:'), link:v.infoLink||'' };
+    cover:img.replace(/^http:/,'https:'), link:v.infoLink||'', isbn:(v.industryIdentifiers||[]).map(z=>z.identifier).join(' / ') };
 }
 async function searchBooks(title,author,isbn){
   const cleanIsbn=String(isbn||'').replace(/[^0-9Xx]/g,'');
@@ -606,6 +802,8 @@ function editWishInfo(id,done){
   modal('กรอก/แก้ไขรายละเอียดเอง',
    `<div style="padding-bottom:8px">${f('isbn','ISBN (เลขหลังเล่ม ถ้ามี)',b.isbn,'เช่น 9786161234567')}<button type="button" id="bi_fetch" class="mff-btn mff-btn-ghost" style="width:100%;margin:8px 0 2px">🔍 ดึงข้อมูลจาก ISBN</button>
    ${f('authors','ผู้แต่ง',b.authors||w.author)}${f('publisher','สำนักพิมพ์',b.publisher)}${f('published','วันที่พิมพ์/ปีที่พิมพ์',b.published)}${f('pages','จำนวนหน้า',b.pages)}${f('cover','ลิงก์รูปปก (ถ้ามี)',b.cover,'https://...')}
+   <div class="mbk-cover-upload-row"><input id="bi_coverFile" type="file" accept="image/*" hidden><button type="button" id="bi_coverUploadBtn" class="mbk-cover-upload-btn">📷 อัปโหลดรูปปกจากเครื่อง</button><span class="mbk-cover-upload-hint">JPG / PNG / WebP</span></div>
+   <div id="bi_coverPreview" class="mbk-cover-preview">${b.cover?`<img src="${esc(b.cover)}" alt="ปก">`:'📕<span>ตัวอย่างรูปปกจะแสดงตรงนี้</span>'}</div>
    <label style="display:block;font-size:12px;color:var(--ink-soft);margin:8px 0 0">เนื้อหาโดยย่อ<textarea id="bi_desc" rows="5" style="width:100%;box-sizing:border-box;margin-top:3px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px">${esc(b.desc||'')}</textarea></label></div>`,
    [{label:'ยกเลิก',ghost:true,onClick:()=>done?done():closeModal()},
     {label:'บันทึก',onClick:()=>{
@@ -614,6 +812,7 @@ function editWishInfo(id,done){
       m[id]=Object.assign({},old,{title:old.title||w.title,isbn:g('isbn'),authors:g('authors'),publisher:g('publisher'),published:g('published'),pages:g('pages'),cover:g('cover').replace(/^http:/,'https:'),desc:g('desc'),manual:true,fetchedAt:new Date().toISOString()});
       saveInfo(m); toast('บันทึกรายละเอียดแล้ว'); openWishDetail(id);
     }}]);
+  mbkBindCoverUpload('bi_coverFile','bi_coverUploadBtn','bi_cover','bi_coverPreview');
   document.getElementById('bi_fetch').onclick=async()=>{
     const isbn=document.getElementById('bi_isbn').value; if(!isbn.trim()){ toast('ใส่เลข ISBN ก่อน'); return; }
     const btn=document.getElementById('bi_fetch'); btn.textContent='⏳ กำลังค้นหา...';
@@ -687,6 +886,7 @@ async function openWishDetail(id){
 }
 function wireWish(){
   document.getElementById('wishAdd')?.addEventListener('click',()=>openWishModal());
+  document.querySelectorAll('[data-wview]').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('mbk_wishlist_view',b.dataset.wview);}catch(e){}render();}));
   document.getElementById('wishFetchAll')?.addEventListener('click',fetchAllWishInfo);
   document.getElementById('bookKeyBtn')?.addEventListener('click',openBookKeyModal);
   document.querySelectorAll('[data-wopen]').forEach(b=>{b.addEventListener('click',()=>openWishDetail(b.dataset.wopen));b.addEventListener('keydown',e=>{if(e.key==='Enter')openWishDetail(b.dataset.wopen)});});
@@ -707,28 +907,50 @@ function wireWish(){
 }
 
 function render(){
+  try{ normalizeWishCovers(); }catch(e){}
   const root=document.getElementById('viewRoot');
   if(view.mode==='search'){ renderSearchView(); return; }
   root.innerHTML=`
     <div class="mff-search-wrap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="bookSearch" class="mff-search-input" placeholder="ค้นหาหนังสือ / ผู้แต่ง / ISBN (Drive + ออนไลน์)..." autocomplete="off">
+      <input id="bookSearch" class="mff-search-input" placeholder="ค้นหาหนังสือ / ผู้แต่ง / ISBN …" autocomplete="off">
+      <button type="button" class="mbk-search-submit" id="bookSearchSubmit" aria-label="ค้นหา">ค้นหา</button>
+    </div>
+    <div class="mbk-discovery-actions">
+      <button type="button" id="mbkImportBook" class="mbk-import-primary">+ เพิ่มหนังสือ / นำเข้าปก</button>
+      <button type="button" id="mbkBrowseBook" class="mbk-import-secondary">ค้นหาหนังสือออนไลน์ ↗</button>
     </div>
     ${renderGoalCard()}
+    ${renderCoverMigrateBar()}
     ${renderWish()}
     ${SHELVES.map(sh=>renderShelf(sh)).join('')}
   `;
   document.getElementById('bookBack')?.remove();
   const input=document.getElementById('bookSearch');
-  input.addEventListener('input',()=>{
+  const submitHomeSearch=()=>{
     clearTimeout(searchTimer);
+    const term=input.value.trim();
+    if(!term) return;
+    view={mode:'search'}; doSearch(term);
+  };
+  let homeComposing=false;
+  const scheduleHomeSearch=()=>{
+    clearTimeout(searchTimer); searchRequestId++;
     const term=input.value;
+    if(homeComposing||!term.trim()) return;
     searchTimer=setTimeout(()=>{
-      if(term.trim()){ view={mode:'search'}; doSearch(term); }
-    },450);
-  });
-  input.addEventListener('keydown',e=>{ if(e.key==='Enter'){ clearTimeout(searchTimer); view={mode:'search'}; doSearch(input.value); } });
+      if(!homeComposing && term.trim() && input.value===term){ view={mode:'search'}; doSearch(term); }
+    },BOOK_SEARCH_DEBOUNCE_MS);
+  };
+  input.addEventListener('compositionstart',()=>{homeComposing=true;clearTimeout(searchTimer);searchRequestId++;});
+  input.addEventListener('compositionend',()=>{homeComposing=false;scheduleHomeSearch();});
+  input.addEventListener('input',scheduleHomeSearch);
+  input.addEventListener('keydown',e=>{ if(e.key==='Enter' && !e.isComposing){ e.preventDefault(); submitHomeSearch(); } });
+  document.getElementById('bookSearchSubmit')?.addEventListener('click',submitHomeSearch);
 
+  document.getElementById('mbkImportBook')?.addEventListener('click',()=>openCoverImportModal('reading'));
+  document.getElementById('mbkBrowseBook')?.addEventListener('click',()=>{view={mode:'search'};render();});
+  document.getElementById('mbkMigrateCovers')?.addEventListener('click',migrateCoversToDrive);
   wireShelfEvents();
   wireWish();
 }
@@ -742,6 +964,9 @@ function bookExtras(r){
   if(r[11]) o.borrower=r[11];
   if(r[12]) o.dueDate=r[12];
   if(r[13]) o.finishedAt=r[13];
+  if(r[14]) o.cover=r[14];
+  if(r[15]) o.sourceUrl=r[15];
+  if(r[16]) o.author=r[16]; if(r[17]) o.publisher=r[17]; if(r[18]) o.pages=r[18]; if(r[19]) o.isbn=r[19]; if(r[20]) o.rating=Number(r[20])||0;
   return o;
 }
 function bkDaysTo(iso){
@@ -754,27 +979,18 @@ function bkFmtDate(iso){
   return (+m[3])+' '+BK_MON[+m[2]-1]+' '+(+m[1]+543);
 }
 function bookMetaHtml(b){
-  const parts=[], pr=Math.max(0,Math.min(100,Number(b.progress)||0));
-  if(b.status==='reading'||(pr>0&&b.status!=='finished')) parts.push(`<div class="mbk-prog"><div class="mbk-bar"><i style="width:${pr}%"></i></div><span>อ่านแล้ว ${pr}%</span></div>`);
-  if(b.borrower){
-    const d=bkDaysTo(b.dueDate); let cls='ok', txt=b.dueDate?('คืน '+bkFmtDate(b.dueDate)):'';
-    if(d!==null){ if(d<0){cls='exp';txt='เกินกำหนด '+Math.abs(d)+' วัน';} else if(d<=3){cls='warn';txt='ครบกำหนดใน '+d+' วัน';} }
-    parts.push(`<span class="mbk-chip ${cls}">📚 ${esc(b.borrower)} ยืมอยู่${txt?' · '+txt:''}</span>`);
-  }
-  return parts.length?`<div class="mbk-meta">${parts.join('')}</div>`:'';
+  const pr=Math.max(0,Math.min(100,Number(b.progress)||0));
+  return (b.status==='reading'||(pr>0&&b.status!=='finished'))?`<div class="mbk-meta"><div class="mbk-prog"><div class="mbk-bar"><i style="width:${pr}%"></i></div><span>อ่านแล้ว ${pr}%</span></div></div>`:'';
 }
+
 function renderGoalCard(){
   const yr=new Date().getFullYear();
-  let g=null; try{ g=window.MFFSettings&&MFFSettings.get('readingGoal',null); }catch(e){}
+  let g=null;try{g=window.MFFSettings&&MFFSettings.get('readingGoal',null);}catch(e){}
   const target=(g&&g.year===yr)?Number(g.target)||0:0;
   const done=books.filter(x=>x.status==='finished'&&String(x.finishedAt||'').slice(0,4)===String(yr)).length;
-  const legacy=books.some(x=>x.status==='finished'&&!x.finishedAt);
-  if(!target) return `<div class="mbk-goal"><button type="button" id="mbkGoalBtn" class="mbk-goal-set">🎯 ตั้งเป้าหมายการอ่านปีนี้</button></div>`;
-  const pc=Math.min(100,Math.round(done/target*100));
-  return `<div class="mbk-goal"><div class="mbk-goal-top"><b>🎯 เป้าหมายปี ${yr+543}</b><button type="button" id="mbkGoalBtn" class="mbk-goal-edit">แก้เป้า</button></div>
-    <div class="mbk-goal-num"><span>${done}</span> / ${target} เล่ม</div><div class="mbk-bar big"><i style="width:${pc}%"></i></div>
-    ${legacy?'<div class="mbk-hint">นับเฉพาะเล่มที่ย้ายเข้า "อ่านจบแล้ว" หลังอัปเดตนี้</div>':''}</div>`;
+  return `<div class="mbk-goal"><button type="button" id="mbkGoalBtn" class="mbk-goal-set">🎯 ${target?`เป้าหมายอ่าน ${done}/${target} เล่ม`:'ตั้งเป้าหมายการอ่านปีนี้'}</button></div>`;
 }
+
 function openGoalModal(){
   const yr=new Date().getFullYear(); let g=null; try{ g=MFFSettings.get('readingGoal',null); }catch(e){}
   const cur=(g&&g.year===yr)?g.target:12;
@@ -787,57 +1003,206 @@ function openGoalModal(){
     }}
   ]);
 }
+/* Local cover upload: compress image so it remains safe for Sheets sync */
+async function mbkImageFileToDataUrl(file){
+  if(!file||!file.type||!file.type.startsWith('image/')) throw new Error('เลือกไฟล์รูปภาพเท่านั้น');
+  if(file.size>12*1024*1024) throw new Error('รูปต้นฉบับใหญ่เกิน 12MB');
+  const raw=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('อ่านไฟล์รูปไม่สำเร็จ'));r.readAsDataURL(file);});
+  const img=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(new Error('เปิดรูปภาพไม่ได้'));i.src=raw;});
+  let scale=Math.min(1,720/img.width,1080/img.height),canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+  let ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  let q=.78,out=canvas.toDataURL('image/jpeg',q);
+  while(out.length>42000&&q>.38){q-=.08;out=canvas.toDataURL('image/jpeg',q);}
+  while(out.length>42000&&canvas.width>240){canvas.width=Math.round(canvas.width*.82);canvas.height=Math.round(canvas.height*.82);ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);out=canvas.toDataURL('image/jpeg',Math.max(.38,q));}
+  if(out.length>48000)throw new Error('รูปนี้ยังใหญ่เกินระบบ กรุณาเลือกรูปที่เล็กลง');
+  return out;
+}
+
+/* ===================== รูปปกเก็บใน Google Drive (แทน data URL ในเซลล์ชีต) =====================
+   - อัปโหลดรูปไปโฟลเดอร์ "Suksan Book Covers" ใน Drive ของคุณ (สิทธิ์ drive.file เห็นเฉพาะไฟล์ที่แอปสร้าง)
+   - ตั้งให้ "ใครมีลิงก์ดูได้" เฉพาะไฟล์รูปปก เพื่อให้ <img> แสดงได้ทุกเครื่องโดยไม่ต้องล็อกอิน
+   - เก็บเป็น URL สั้นๆ ในชีต (CoverURL) ไม่ใช้ data URL ยาวๆ อีก */
+const COVER_SCOPE='https://www.googleapis.com/auth/drive.file';
+const COVER_FOLDER_NAME='Suksan Book Covers', COVER_FOLDER_KEY='mbk_cover_folder_id_v1';
+let coverToken=null, coverTokenExp=0, coverClient=null;
+function isDataCover(c){ return /^data:image\//i.test(c||''); }
+function coverUrlFromId(id){ return 'https://lh3.googleusercontent.com/d/'+id+'=w600'; }
+function dataUrlToBlob(d){ const m=/^data:([^;,]+)(;base64)?,(.*)$/s.exec(d||''); if(!m) throw new Error('รูปไม่ถูกต้อง'); const bin=m[2]?atob(m[3]):decodeURIComponent(m[3]); const u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i); return new Blob([u8],{type:m[1]}); }
+/* ขอสิทธิ์ drive.file — เรียกจากการกดปุ่มของผู้ใช้เท่านั้น (กัน popup ถูกบล็อก) */
+function ensureCoverToken(interactive){
+  if(coverToken && Date.now()<coverTokenExp) return Promise.resolve(coverToken);
+  if(!interactive) return Promise.resolve(null);
+  const cid=getGoogleClientId();
+  if(!cid || !window.google?.accounts?.oauth2){ toast('กรุณาเชื่อมต่อ Google ก่อน (Client ID เดียวกับโมดูลอื่น)'); return Promise.resolve(null); }
+  return new Promise(resolve=>{
+    let done=false; const fin=v=>{ if(!done){ done=true; resolve(v); } };
+    try{
+      coverClient=google.accounts.oauth2.initTokenClient({client_id:cid,scope:COVER_SCOPE,callback:r=>{
+        if(r.error){ fin(null); return; }
+        coverToken=r.access_token; coverTokenExp=Date.now()+Math.max(60,(Number(r.expires_in)||3600)-60)*1000; fin(coverToken);
+      }});
+      coverClient.requestAccessToken({prompt:''});
+    }catch(e){ fin(null); }
+    setTimeout(()=>fin(coverToken),20000);
+  });
+}
+async function coverApi(url,opts){
+  const r=await fetch(url,Object.assign({},opts,{headers:Object.assign({Authorization:'Bearer '+coverToken},(opts&&opts.headers)||{})}));
+  if(r.status===401||r.status===403){ coverToken=null; throw new Error('สิทธิ์ Drive ไม่พอหรือหมดอายุ กดอีกครั้งเพื่ออนุญาต'); }
+  if(!r.ok) throw new Error('Drive ตอบกลับ '+r.status);
+  return r.json();
+}
+async function ensureCoverFolder(){
+  let id=''; try{ id=localStorage.getItem(COVER_FOLDER_KEY)||''; }catch(e){}
+  if(id){ try{ const f=await coverApi('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(id)+'?fields=id,trashed'); if(f&&!f.trashed) return id; id=''; }catch(e){ if(!coverToken) throw e; id=''; } }
+  const q=encodeURIComponent("name='"+COVER_FOLDER_NAME+"' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+  const l=await coverApi('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id)&spaces=drive');
+  id=(l.files&&l.files[0]&&l.files[0].id)||'';
+  if(!id){ const c=await coverApi('https://www.googleapis.com/drive/v3/files?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:COVER_FOLDER_NAME,mimeType:'application/vnd.google-apps.folder'})}); id=c.id; }
+  try{ localStorage.setItem(COVER_FOLDER_KEY,id); }catch(e){}
+  return id;
+}
+async function uploadCoverBlobToDrive(blob,name){
+  const folder=await ensureCoverFolder();
+  const meta={name:(name||'cover')+'.jpg',parents:[folder],mimeType:blob.type||'image/jpeg'};
+  const form=new FormData(); form.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'})); form.append('file',blob);
+  const f=await coverApi('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',body:form});
+  await coverApi('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(f.id)+'/permissions?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:'reader',type:'anyone'})});
+  return coverUrlFromId(f.id);
+}
+/* ย้ายรูปปกที่เป็น data URL ทั้งหมดไป Drive แล้วแทนด้วย URL */
+/* รูปปก Wish List: เก็บใน info map (ในเครื่อง) + สำเนา URL ใน wish.cover เพื่อซิงก์ขึ้นชีต */
+function wishCoverOf(w){ const d=loadInfo()[w.id]||{}; return d.cover||w.cover||''; }
+function normalizeWishCovers(){
+  let changed=false; const info=loadInfo();
+  wishes.forEach(w=>{ const c=(info[w.id]||{}).cover||''; if(c&&!isDataCover(c)&&w.cover!==c){ w.cover=c; changed=true; } });
+  if(changed){ try{ localStorage.setItem(WISH_KEY,JSON.stringify(wishes)); localStorage.setItem(WISH_DIRTY,'1'); }catch(e){} }
+}
+function countDataCovers(){ return books.filter(b=>isDataCover(b.cover)).length+wishes.filter(w=>isDataCover(wishCoverOf(w))).length; }
+async function migrateCoversToDrive(){
+  const targets=books.filter(b=>isDataCover(b.cover));
+  const wTargets=wishes.filter(w=>isDataCover(wishCoverOf(w)));
+  if(!targets.length&&!wTargets.length){ toast('ไม่มีรูปปกที่ต้องย้าย'); return; }
+  const tok=await ensureCoverToken(true); if(!tok){ toast('ยังไม่ได้รับสิทธิ์ Drive — กดอนุญาตแล้วลองใหม่'); return; }
+  let ok=0, fail=0; const total=targets.length+wTargets.length;
+  for(const b of targets){
+    try{ toast('กำลังย้ายรูปปก '+(ok+fail+1)+'/'+total+' ...'); b.cover=await uploadCoverBlobToDrive(dataUrlToBlob(b.cover),'cover-'+b.id); b.updatedAt=new Date().toISOString(); ok++; saveCache(); }
+    catch(e){ fail++; if(!coverToken) break; }
+  }
+  let wOk=0;
+  for(const w of wTargets){
+    if(!coverToken) break;
+    try{ toast('กำลังย้ายรูปปก Wish List '+(ok+wOk+fail+1)+'/'+total+' ...'); const url=await uploadCoverBlobToDrive(dataUrlToBlob(wishCoverOf(w)),'wish-'+w.id); const info=loadInfo(); info[w.id]=Object.assign({},info[w.id],{cover:url}); saveInfo(info); w.cover=url; w.updatedAt=new Date().toISOString(); wOk++; saveWish(); }
+    catch(e){ fail++; }
+  }
+  ok+=wOk;
+  if(ok){ await syncSave(); }
+  toast(fail?`ย้ายสำเร็จ ${ok} / ไม่สำเร็จ ${fail} เล่ม — ลองกดอีกครั้ง`:`ย้ายรูปปก ${ok} เล่มไป Google Drive แล้ว ✅ กด Smart Sync ที่ Settings เพื่อซิงก์`);
+  render();
+}
+function renderCoverMigrateBar(){
+  const n=countDataCovers(); if(!n) return '';
+  return `<div class="mbk-migrate"><div><b>☁️ รูปปก ${n} เล่มยังเก็บในเครื่อง/ชีต</b><small>ย้ายไป Google Drive แล้วใช้ลิงก์แทน ซิงก์เร็วขึ้นและรูปไม่หาย</small></div><button type="button" id="mbkMigrateCovers">ย้ายไป Drive</button></div>`;
+}
+function mbkBindCoverUpload(inputId,buttonId,urlInputId,previewId){
+  const input=document.getElementById(inputId),button=document.getElementById(buttonId),url=document.getElementById(urlInputId),preview=document.getElementById(previewId);
+  if(!input||!button||!url)return;
+  button.addEventListener('click',()=>input.click());
+  input.addEventListener('change',async()=>{
+    const file=input.files&&input.files[0];if(!file)return;
+    button.disabled=true;button.textContent='กำลังเตรียมรูป...';
+    try{let data=await mbkImageFileToDataUrl(file),shown=data,viaDrive=false;if(coverToken&&Date.now()<coverTokenExp){try{data=await uploadCoverBlobToDrive(dataUrlToBlob(shown),'cover-'+Date.now());viaDrive=true;}catch(e){}}url.value=data;if(preview)preview.innerHTML=`<img src="${shown}" alt="ตัวอย่างปกที่อัปโหลด">`;toast(viaDrive?'อัปโหลดรูปปกไป Google Drive แล้ว อย่าลืมกดบันทึก':'เพิ่มรูปปกแล้ว (เก็บในเครื่องก่อน) • ใช้ปุ่ม “ย้ายไป Drive” เพื่อเก็บเป็นลิงก์');}
+    catch(e){toast(e.message||'อัปโหลดรูปไม่สำเร็จ');}
+    finally{button.disabled=false;button.textContent='📷 อัปโหลดรูปปกจากเครื่อง';input.value='';}
+  });
+}
+
 function openBookModal(id){
   const bk=books.find(x=>x.id===id); if(!bk) return;
   const pr=Math.max(0,Math.min(100,Number(bk.progress)||0));
   modal(bk.title, `<div class="mbk-form">
+      <label>ชื่อหนังสือ<input id="mbkTitle" value="${esc(bk.title||'')}" placeholder="ชื่อหนังสือ"></label>
+      <label>ผู้แต่ง<input id="mbkAuthor" value="${esc(bk.author||'')}" placeholder="ผู้แต่ง"></label>
+      <label>URL รูปปก<input id="mbkCover" value="${esc(bk.cover||'')}" placeholder="วาง URL หรืออัปโหลดรูปด้านล่าง"></label>
+      <div class="mbk-cover-upload-row"><input id="mbkCoverFile" type="file" accept="image/*" hidden><button type="button" id="mbkCoverUploadBtn" class="mbk-cover-upload-btn">📷 อัปโหลดรูปปกจากเครื่อง</button><span class="mbk-cover-upload-hint">เลือก JPG / PNG / WebP</span></div>
+      <div id="mbkEditCoverPreview" class="mbk-cover-preview">${bk.cover?`<img src="${esc(bk.cover)}" alt="ปกหนังสือ" onerror="this.parentNode.textContent='โหลดปกไม่สำเร็จ'">`:'📕<span>ตัวอย่างปกจะแสดงตรงนี้</span>'}</div>
+      <label>ลิงก์ร้านค้า<input id="mbkSource" value="${esc(bk.sourceUrl||'')}" placeholder="Shopee / TikTok / แหล่งข้อมูล"></label>
+      <button type="button" id="mbkFindMetadata" class="mff-btn mff-btn-ghost" style="width:100%;margin:5px 0 8px">🔎 ค้นหาข้อมูลหนังสือและปก</button>
+      <div class="mbk-book-extra"><label>สำนักพิมพ์<input id="mbkPublisher" value="${esc(bk.publisher||'')}" placeholder="สำนักพิมพ์"></label><label>จำนวนหน้า<input id="mbkPages" type="number" value="${esc(bk.pages||'')}" placeholder="จำนวนหน้า"></label><label>ISBN<input id="mbkISBN" value="${esc(bk.isbn||'')}" placeholder="ISBN"></label></div>
       <label>ชั้นหนังสือ<select id="mbkShelf">${SHELVES.map(s=>`<option value="${s.key}" ${s.key===bk.status?'selected':''}>${s.icon} ${s.title}</option>`).join('')}</select></label>
       <label>ความคืบหน้าการอ่าน <b id="mbkPctLbl">${pr}%</b><input id="mbkPct" type="range" min="0" max="100" step="5" value="${pr}"></label>
-      <label>ให้ใครยืม (ถ้ามี)<input id="mbkBorrower" type="text" placeholder="ชื่อผู้ยืม" value="${esc(bk.borrower||'')}"></label>
-      <label>วันที่ต้องคืน<input id="mbkDue" type="date" value="${esc(bk.dueDate||'')}"></label>
-      <button type="button" id="mbkReturned" class="mbk-ret">รับคืนแล้ว (ล้างข้อมูลการยืม)</button>
+      <label>คะแนนรีวิวของคุณ<select id="mbkRating"><option value="0" ${!bk.rating?'selected':''}>ยังไม่ให้คะแนน</option>${[1,2,3,4,5].map(n=>`<option value="${n}" ${Number(bk.rating)===n?'selected':''}>${'★'.repeat(n)}${'☆'.repeat(5-n)} · ${n}/5</option>`).join('')}</select></label>
+
     </div>`, [
     {label:'ยกเลิก', ghost:true, onClick:closeModal},
     {label:'บันทึก', onClick:async()=>{
       const now=new Date().toISOString(), shelf=document.getElementById('mbkShelf').value;
+      bk.title=document.getElementById('mbkTitle').value.trim()||'หนังสือ (ยังไม่ได้กรอกชื่อ)';
+      bk.author=document.getElementById('mbkAuthor').value.trim();
+      bk.cover=document.getElementById('mbkCover').value.trim();
+      bk.sourceUrl=document.getElementById('mbkSource').value.trim();
+      bk.publisher=document.getElementById('mbkPublisher').value.trim(); bk.pages=document.getElementById('mbkPages').value.trim(); bk.isbn=document.getElementById('mbkISBN').value.trim(); bk.rating=Number(document.getElementById('mbkRating').value)||0; bk.author=document.getElementById('mbkAuthor').value.trim()||bk.author;
+      bk.webViewLink=bk.sourceUrl||bk.webViewLink;
       let progress=parseInt(document.getElementById('mbkPct').value,10)||0;
       if(shelf!==bk.status){
         if(shelf==='finished'){ progress=100; bk.finishedAt=now; }
         else if(bk.status==='finished'){ delete bk.finishedAt; }
       }
       bk.status=shelf; bk.progress=progress;
-      const bw=document.getElementById('mbkBorrower').value.trim(), due=document.getElementById('mbkDue').value;
-      if(bw) bk.borrower=bw; else delete bk.borrower;
-      if(bw&&due) bk.dueDate=due; else delete bk.dueDate;
       bk.updatedAt=now; closeModal(); render(); await syncSave();
     }}
   ]);
+  mbkBindCoverUpload('mbkCoverFile','mbkCoverUploadBtn','mbkCover','mbkEditCoverPreview');
+  document.getElementById('mbkCover').addEventListener('input',e=>{const v=e.target.value.trim(),pv=document.getElementById('mbkEditCoverPreview');if(!pv)return;if(v&&(/^(https:\/\/|data:image\/)/i.test(v)))pv.innerHTML=`<img src="${esc(v)}" alt="ตัวอย่างปก" onerror="this.parentNode.textContent='โหลดภาพตัวอย่างไม่ได้'">`;else pv.innerHTML='📕<span>ตัวอย่างปกจะแสดงตรงนี้</span>';});
+  document.getElementById('mbkFindMetadata').addEventListener('click',async()=>{
+    const term=(document.getElementById('mbkTitle').value||bk.driveFileName||bk.title||'').replace(/\.pdf$/i,'').trim();
+    if(!term){toast('ใส่ชื่อหนังสือหรือชื่อไฟล์ก่อนค้นหา');return;}
+    const btn=document.getElementById('mbkFindMetadata');btn.disabled=true;btn.textContent='⏳ กำลังค้นหาข้อมูล...';
+    try{const found=await searchBooks(term,document.getElementById('mbkAuthor').value.trim(),document.getElementById('mbkISBN').value.trim());
+      if(!found.length){toast('ไม่พบข้อมูลหนังสือ ลองค้นด้วยชื่อที่สั้นลงหรือ ISBN');return;}
+      const fill=x=>{const set=(id,v)=>{const el=document.getElementById(id);if(el&&v)el.value=v;};set('mbkTitle',x.title);set('mbkAuthor',x.authors);set('mbkCover',x.cover);set('mbkPublisher',x.publisher);set('mbkPages',x.pages);set('mbkISBN',x.isbn);set('mbkSource',x.link);};
+      fill(found[0]);
+      toast(found.length>1?'เติมข้อมูลจากผลค้นหาอันดับแรกแล้ว ('+found.length+' ผล) ตรวจสอบชื่อและแก้ไขได้ก่อนบันทึก':'เติมข้อมูลและรูปปกแล้ว ตรวจสอบก่อนบันทึก');
+    }catch(e){toast('ค้นหาไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตหรือ API key');}finally{btn.disabled=false;btn.textContent='🔎 ค้นหาข้อมูลหนังสือและปก';}
+  });
   const pct=document.getElementById('mbkPct'), lbl=document.getElementById('mbkPctLbl');
   pct.addEventListener('input',()=>{ lbl.textContent=pct.value+'%'; });
-  document.getElementById('mbkReturned').addEventListener('click',()=>{ document.getElementById('mbkBorrower').value=''; document.getElementById('mbkDue').value=''; });
+
 }
 
 function renderShelf(sh){
   const list=books.filter(b=>b.status===sh.key);
-  return `
-    <div class="mff-shelf" data-shelf="${sh.key}">
-      <div class="mff-shelf-head">
-        <h4>${sh.icon} ${sh.title} <span class="count">${list.length}</span></h4>
-        <button class="mff-shelf-add" data-addmanual="${sh.key}">+ เพิ่มหนังสือ</button>
-      </div>
-      ${list.length? list.map(b=>`
-        <div class="mff-book-row" data-id="${esc(b.id)}">
-          <div class="b-icon">${fileIconSvg(b.mimeType)}</div>
-          <div class="b-title">${b.webViewLink?`<a href="${esc(b.webViewLink)}" target="_blank" rel="noopener">${esc(b.title)}</a>`:esc(b.title)}${bookMetaHtml(b)}</div>
-          <button class="b-edit" data-edit="${esc(b.id)}" aria-label="แก้ไขรายละเอียด">✎</button>
-          <button class="b-del" data-del="${esc(b.id)}" aria-label="ลบ">×</button>
-        </div>`).join('') : `<div class="mff-shelf-empty">ยังไม่มีหนังสือในหมวดนี้</div>`}
-    </div>`;
+  let mode='grid';try{mode=localStorage.getItem('mbk_shelf_view_'+sh.key)||'grid';}catch(e){}
+  const cards=list.map(b=>{
+    const meta=(loadBookMetaCache()['title:'+normalizeSearchTerm(b.title)]||{});
+    const cover=b.cover||meta.cover||'';
+    return `<article class="mbk-cover-card" data-id="${esc(b.id)}">
+      <button class="mbk-cover-tap" type="button" ${bookHasFile(b)?`data-read="${esc(b.id)}" aria-label="เปิดอ่าน ${esc(b.title)}"`:`data-edit="${esc(b.id)}" aria-label="รายละเอียด ${esc(b.title)}"`}>
+        ${cover?`<img class="mbk-cover-img" src="${esc(cover)}" alt="ปก ${esc(b.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:''}
+        <span class="mbk-cover-placeholder" style="${cover?'display:none':''}">📚<small>เพิ่มรูปปก</small></span>
+      </button>
+      <div class="mbk-cover-title">${esc(b.title)}</div>
+      ${b.author?`<div class="mbk-cover-author">${esc(b.author)}</div>`:''}
+      ${(b.publisher||b.pages)?`<div class="mbk-cover-author">${esc(b.publisher||'')}${b.pages?' · '+esc(b.pages)+' หน้า':''}</div>`:''}
+      ${b.rating?`<div class="mbk-cover-author" style="color:#d99b20">${'★'.repeat(Number(b.rating))}${'☆'.repeat(5-Number(b.rating))} ${b.rating}/5</div>`:''}
+      ${bookMetaHtml(b)}
+      <div class="mbk-cover-tools${bookHasFile(b)?' has-file':''}">${bookHasFile(b)?`<button type="button" class="b-read" data-read="${esc(b.id)}">📖 <span class="lbl">อ่าน</span></button><button type="button" class="b-dl" data-dlbook="${esc(b.id)}" aria-label="ดาวน์โหลดไฟล์">⬇️</button>`:''}<button type="button" class="b-detail" data-edit="${esc(b.id)}">รายละเอียด</button><button type="button" class="b-del" data-del="${esc(b.id)}" aria-label="ลบ">×</button></div>
+    </article>`;
+  }).join('');
+  return `<div class="mff-shelf mbk-goodreads-shelf" data-shelf="${sh.key}">
+    <div class="mff-shelf-head"><h4>${sh.icon} ${sh.title} <span class="count">${list.length}</span></h4><button class="mff-shelf-add" data-addmanual="${sh.key}">+ เพิ่มหนังสือ</button></div>
+    <div class="mbk-shelf-viewbar"><div class="mbk-view-toggle"><button type="button" data-shelf-view="${sh.key}" data-mode="list" class="${mode==='list'?'active':''}"><svg class="bkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg> รายการ</button><button type="button" data-shelf-view="${sh.key}" data-mode="grid" class="${mode==='grid'?'active':''}"><svg class="bkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg> ปกหนังสือ</button></div></div>
+    ${list.length?`<div class="${mode==='list'?'mbk-shelf-list':'mbk-shelf-grid'}">${cards}</div>`:`<div class="mff-shelf-empty">ยังไม่มีหนังสือในหมวดนี้ — เพิ่มจากร้านค้า หรือเพิ่มรูปปกได้เลย</div>`}
+  </div>`;
 }
 
 function wireShelfEvents(){
+  document.querySelectorAll('[data-shelf-view]').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('mbk_shelf_view_'+b.dataset.shelfView,b.dataset.mode);}catch(e){}render();}));
   document.getElementById('mbkGoalBtn')?.addEventListener('click',openGoalModal);
   document.querySelectorAll('[data-edit]').forEach(btn=>btn.addEventListener('click',()=>openBookModal(btn.dataset.edit)));
+  document.querySelectorAll('[data-read]').forEach(btn=>btn.addEventListener('click',()=>openBookReader(btn.dataset.read)));
+  document.querySelectorAll('[data-dlbook]').forEach(btn=>btn.addEventListener('click',()=>{const b=books.find(x=>x.id===btn.dataset.dlbook);if(b)downloadDriveFile({id:bookDriveId(b),name:b.driveFileName||b.title||'book.pdf',mimeType:b.mimeType||''},btn);}));
   document.querySelectorAll('[data-addmanual]').forEach(btn=>{
     btn.addEventListener('click',()=>openManualAddModal(btn.dataset.addmanual));
   });
@@ -855,6 +1220,58 @@ function wireShelfEvents(){
       ]);
     });
   });
+}
+
+function openCoverImportModal(shelfKey){
+  const body=`
+    <p class="mbk-import-help">นำเข้าจาก Shopee / TikTok Shop หรือเพิ่มรูปปกเองได้ ระบบจะเก็บปกไว้แม้ยังกรอกข้อมูลไม่ครบ</p>
+    <div class="mbk-market-buttons">
+      <button type="button" id="mbkShopeeFind">ค้นใน Shopee ↗</button>
+      <button type="button" id="mbkTikTokFind">ค้นใน TikTok Shop ↗</button>
+    </div>
+    <label class="mbk-import-label">ลิงก์สินค้าหรือแหล่งที่มา (ถ้ามี)<input id="mbkSourceUrl" placeholder="วางลิงก์สินค้าหนังสือ"></label>
+    <label class="mbk-import-label">ลิงก์รูปปกโดยตรง<input id="mbkCoverUrl" inputmode="url" placeholder="วาง URL รูปปก หรืออัปโหลดจากเครื่อง"></label>
+    <div class="mbk-cover-upload-row"><input id="mbkImportCoverFile" type="file" accept="image/*" hidden><button type="button" id="mbkImportCoverUploadBtn" class="mbk-cover-upload-btn">📷 อัปโหลดรูปปกจากเครื่อง</button><span class="mbk-cover-upload-hint">JPG / PNG / WebP</span></div>
+    <div id="mbkCoverPreview" class="mbk-cover-preview">📕<span>ตัวอย่างรูปปกจะแสดงตรงนี้</span></div>
+    <label class="mbk-import-label">ชื่อหนังสือ<input id="mbkImportTitle" placeholder="ยังไม่ทราบก็เว้นไว้ได้"></label>
+    <label class="mbk-import-label">ผู้แต่ง<input id="mbkImportAuthor" placeholder="ผู้แต่ง (ถ้าทราบ)"></label>
+    <label class="mbk-import-label">เลือกชั้นหนังสือ<select id="mbkImportShelf"><option value="wish" ${shelfKey==='wish'?'selected':''}>🛒 Wish List</option>${SHELVES.map(s=>`<option value="${s.key}" ${s.key===shelfKey?'selected':''}>${s.icon} ${s.title}</option>`).join('')}</select></label>
+    <p class="mbk-import-note">หมายเหตุ: ลิงก์หน้าสินค้า Shopee/TikTok มักป้องกันการอ่านข้อมูลอัตโนมัติจากเว็บแอปโดยตรง หากดึงรายละเอียดไม่ได้ ให้วาง URL รูปปกโดยตรง และกรอกชื่อเองได้</p>`;
+  modal('เพิ่มหนังสือจากร้านค้า / รูปปก',body,[
+    {label:'ยกเลิก',ghost:true,onClick:closeModal},
+    {label:'บันทึกหนังสือ',onClick:async()=>{
+      const title=document.getElementById('mbkImportTitle').value.trim();
+      const cover=document.getElementById('mbkCoverUrl').value.trim();
+      const sourceUrl=document.getElementById('mbkSourceUrl').value.trim();
+      const author=document.getElementById('mbkImportAuthor').value.trim();
+      if(!title&&!cover&&!sourceUrl){toast('ใส่ชื่อหนังสือ รูปปก หรือลิงก์อย่างน้อย 1 อย่าง');return;}
+      const now=new Date().toISOString(), id=uuid();
+      if(document.getElementById('mbkImportShelf').value==='wish'){
+        wishes.push({id,title:title||'หนังสือ (ยังไม่ได้กรอกชื่อ)',author,year:new Date().getFullYear(),status:'want',createdAt:now,updatedAt:now});
+        const info=loadInfo(); info[id]={title:title||'',authors:author,cover,sourceUrl,manual:true,fetchedAt:now}; saveInfo(info);
+        saveWish(); closeModal(); render(); toast(cover?'เพิ่มเข้า Wish List พร้อมรูปปกแล้ว':'เพิ่มเข้า Wish List แล้ว'); return;
+      }
+      books.push({id,title:title||'หนังสือ (ยังไม่ได้กรอกชื่อ)',author,status:document.getElementById('mbkImportShelf').value,
+        driveFileId:'',driveFileName:'',mimeType:'image/cover',size:'',webViewLink:sourceUrl,sourceUrl,cover,
+        addedAt:now,updatedAt:now});
+      closeModal();render();await syncSave();toast(cover?'เพิ่มหนังสือพร้อมรูปปกแล้ว':'เพิ่มรายการหนังสือแล้ว');
+    }}
+  ]);
+  const coverInput=document.getElementById('mbkCoverUrl'), preview=document.getElementById('mbkCoverPreview');
+  mbkBindCoverUpload('mbkImportCoverFile','mbkImportCoverUploadBtn','mbkCoverUrl','mbkCoverPreview');
+  coverInput.addEventListener('input',()=>{
+    const u=coverInput.value.trim();
+    if(/^https:\/\/\S+/i.test(u)){preview.innerHTML=`<img src="${esc(u)}" alt="ตัวอย่างปก" onerror="this.parentNode.textContent='โหลดภาพตัวอย่างไม่ได้ ตรวจสอบ URL รูปภาพ'">`;}
+    else preview.innerHTML='📕<span>วาง URL รูปปกแบบ https://</span>';
+  });
+  const openStore=(store)=>{
+    const term=document.getElementById('mbkImportTitle').value.trim()||'หนังสือ';
+    const url=store==='shopee'?'https://shopee.co.th/search?keyword='+encodeURIComponent(term):
+      'https://www.tiktok.com/search?q='+encodeURIComponent(term+' book');
+    window.open(url,'_blank','noopener');
+  };
+  document.getElementById('mbkShopeeFind').onclick=()=>openStore('shopee');
+  document.getElementById('mbkTikTokFind').onclick=()=>openStore('tiktok');
 }
 
 function openManualAddModal(shelfKey){
@@ -912,7 +1329,7 @@ function openManualAddModal(shelfKey){
     }catch(e){ statusEl.textContent='ค้นหาไม่สำเร็จ: '+e.message; }
   }
 
-  input.addEventListener('input',()=>{ clearTimeout(timer); const term=input.value; timer=setTimeout(()=>runSearch(term),450); });
+  input.addEventListener('input',()=>{ clearTimeout(timer); const term=input.value; timer=setTimeout(()=>{ if(input.value===term) runSearch(term); },BOOK_SEARCH_DEBOUNCE_MS); });
   input.addEventListener('keydown',e=>{ if(e.key==='Enter'){ clearTimeout(timer); runSearch(input.value); } });
 
   document.getElementById('manualFallbackBtn').addEventListener('click',()=>{
@@ -960,7 +1377,8 @@ function renderSearchView(){
     </div>
     <div class="mff-search-wrap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="searchInput2" class="mff-search-input" placeholder="ค้นหาหนังสือ / ผู้แต่ง / ISBN (Drive + ออนไลน์)..." autocomplete="off">
+      <input id="searchInput2" class="mff-search-input" placeholder="ค้นหาหนังสือ / ผู้แต่ง / ISBN …" autocomplete="off">
+      <button type="button" class="mbk-search-submit" id="searchSubmit2" aria-label="ค้นหา">ค้นหา</button>
     </div>
     <div class="mff-search-status" id="searchStatus" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${searchResults.length?`พบ ${searchResults.length} รายการ${selCount?` • เลือกไว้ ${selCount} เล่ม`:''}`:'พิมพ์ชื่อหนังสือเพื่อค้นหา'}</span><button type="button" id="refreshBookSearch" style="border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:5px 8px;font:inherit;font-size:11px;color:var(--primary)">↻ อัปเดตข้อมูล</button></div>
     <section class="mbk-online-search">
@@ -1002,12 +1420,19 @@ function renderSearchView(){
   document.getElementById('refreshBookSearch').addEventListener('click',()=>doSearch(document.getElementById('searchInput2').value,true));
   const input2=document.getElementById('searchInput2');
   input2.value=lastBookSearchTerm || document.getElementById('bookSearch')?.value || input2.value;
-  input2.addEventListener('input',()=>{
-    clearTimeout(searchTimer);
+  const submitSearch2=()=>{ clearTimeout(searchTimer); const term=input2.value.trim(); if(term) doSearch(term); };
+  let resultComposing=false;
+  const scheduleResultSearch=()=>{
+    clearTimeout(searchTimer); searchRequestId++;
     const term=input2.value;
-    searchTimer=setTimeout(()=>doSearch(term),450);
-  });
-  input2.addEventListener('keydown',e=>{ if(e.key==='Enter'){ clearTimeout(searchTimer); doSearch(input2.value); } });
+    if(resultComposing||!term.trim()) return;
+    searchTimer=setTimeout(()=>{ if(!resultComposing && term.trim() && input2.value===term) doSearch(term); },BOOK_SEARCH_DEBOUNCE_MS);
+  };
+  input2.addEventListener('compositionstart',()=>{resultComposing=true;clearTimeout(searchTimer);searchRequestId++;});
+  input2.addEventListener('compositionend',()=>{resultComposing=false;scheduleResultSearch();});
+  input2.addEventListener('input',scheduleResultSearch);
+  input2.addEventListener('keydown',e=>{ if(e.key==='Enter' && !e.isComposing){ e.preventDefault(); submitSearch2(); } });
+  document.getElementById('searchSubmit2')?.addEventListener('click',submitSearch2);
 
   root.querySelectorAll('[data-save-online]').forEach(btn=>{
     btn.addEventListener('click',()=>saveOnlineBookToWish(Number(btn.dataset.saveOnline)));

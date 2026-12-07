@@ -263,6 +263,30 @@
       if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',render); else render();
     })();
     </script>
+    <section class="mff-settings-card" id="hideOwnerCard">
+      <h2>👁️ ซ่อนเจ้าของพอร์ตใน Portfolio</h2>
+      <p class="hint">เลือกคนที่ไม่ต้องการให้แสดงในหน้า Portfolio (ยอดรวม กราฟ รายการกองทุน) ซ่อนเฉพาะการแสดงผล ข้อมูลและการซิงก์ยังอยู่ครบ ถ้าไม่เลือกใครจะแสดงทุกคน</p>
+      <div id="hideOwnerList" style="display:flex;flex-direction:column"></div>
+    </section>
+    <script>
+    (function(){
+      var K='mff_hidden_owners_v1', PK='khlangthun_portfolio_oldui_latest_v4', box=document.getElementById('hideOwnerList'); if(!box) return;
+      function hidden(){ try{ var v=JSON.parse(localStorage.getItem(K)||'null'); if(Array.isArray(v)) return v; }catch(e){} return []; }
+      function owners(){ var out=[],seen={}; try{ var d=JSON.parse(localStorage.getItem(PK)||'{}'); (d.funds||[]).forEach(function(f){ var o=String(f.owner||'').trim(); if(o&&!seen[o.toLowerCase()]){ seen[o.toLowerCase()]=1; out.push(o); } }); }catch(e){} if(!out.length) out=['Suksan','Wirocha','Phoom']; hidden().forEach(function(h){ if(!seen[String(h).toLowerCase()]){ seen[String(h).toLowerCase()]=1; out.push(h); } }); return out; }
+      function save(a){ try{ localStorage.setItem(K,JSON.stringify(a)); }catch(e){} }
+      function render(){
+        var hid=hidden().map(function(x){return String(x).toLowerCase();}); box.innerHTML='';
+        owners().forEach(function(o){
+          var row=document.createElement('label'); row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 4px;border-top:.5px solid var(--line);font-weight:600;cursor:pointer';
+          var on=hid.indexOf(o.toLowerCase())>-1;
+          row.innerHTML='<span>ซ่อน '+o.replace(/[<>&]/g,'')+'</span><input type="checkbox" style="width:46px;height:28px;accent-color:var(--primary)"'+(on?' checked':'')+'>';
+          row.querySelector('input').onchange=function(e){ var a=hidden().filter(function(x){return String(x).toLowerCase()!==o.toLowerCase();}); if(e.target.checked) a.push(o); save(a); if(typeof toast==='function')try{ toast(e.target.checked?('ซ่อน '+o+' ใน Portfolio แล้ว'):('แสดง '+o+' ใน Portfolio แล้ว')); }catch(x){} };
+          box.appendChild(row);
+        });
+      }
+      render();
+    })();
+    </script>
     <section class="mff-settings-card" id="iconStyleCard">
       <h2>🧩 รูปแบบไอคอน</h2>
       <p class="hint">เลือกรูปทรงไอคอนเมนูหน้าหลัก My Plan และ My Tools ระบบจะจำไว้ในเครื่องนี้</p>
@@ -504,10 +528,10 @@ const SYNC_TARGETS = [
     headers:['ID','Month','Type','Category','Amount','CreatedAt','UpdatedAt'],
     toRow:t=>[t.id,t.month,t.type,t.category,t.amount,t.createdAt,t.updatedAt],
     fromRow:r=>({id:r[0], month:r[1]||'', type:r[2]||'', category:r[3]||'', amount:Number(r[4])||0, createdAt:r[5]||'', updatedAt:r[6]||''}), lastSyncKey:'sheet_last_sync_money' },
-  { key:'bookshelf', name:'📚 My Bookshelf', cacheKey:'mff_bookshelf_cache_v1', tab:'BookshelfItems', range:'A:N',
-    headers:['ID','Title','Status','DriveFileId','DriveFileName','MimeType','Size','WebViewLink','AddedAt','UpdatedAt','Progress','Borrower','DueDate','FinishedAt'],
-    toRow:b=>[b.id,b.title,b.status,b.driveFileId,b.driveFileName,b.mimeType,b.size,b.webViewLink,b.addedAt,b.updatedAt,b.progress||'',b.borrower||'',b.dueDate||'',b.finishedAt||''],
-    fromRow:r=>({id:r[0],title:r[1]||'',status:r[2]||'queued',driveFileId:r[3]||'',driveFileName:r[4]||'',mimeType:r[5]||'',size:r[6]||'',webViewLink:r[7]||'',addedAt:r[8]||'',updatedAt:r[9]||'',...((r[10]!==undefined&&r[10]!=='')?{progress:Number(r[10])||0}:{}),...(r[11]?{borrower:r[11]}:{}),...(r[12]?{dueDate:r[12]}:{}),...(r[13]?{finishedAt:r[13]}:{})}), lastSyncKey:'sheet_last_sync_bookshelf' },
+  { key:'bookshelf', name:'📚 My Bookshelf', cacheKey:'mff_bookshelf_cache_v1', tab:'BookshelfItems', range:'A:U',
+    headers:['ID','Title','Status','DriveFileId','DriveFileName','MimeType','Size','WebViewLink','AddedAt','UpdatedAt','Progress','Borrower','DueDate','FinishedAt','CoverURL','SourceURL','Author','Publisher','PageCount','ISBN','MyRating'],
+    toRow:b=>[b.id,b.title,b.status,b.driveFileId,b.driveFileName,b.mimeType,b.size,b.webViewLink,b.addedAt,b.updatedAt,b.progress||'',b.borrower||'',b.dueDate||'',b.finishedAt||'',b.cover||'',b.sourceUrl||'',b.author||'',b.publisher||'',b.pages||'',b.isbn||'',b.rating||''],
+    fromRow:r=>({id:r[0],title:r[1]||'',status:r[2]||'queued',driveFileId:r[3]||'',driveFileName:r[4]||'',mimeType:r[5]||'',size:r[6]||'',webViewLink:r[7]||'',addedAt:r[8]||'',updatedAt:r[9]||'',...((r[10]!==undefined&&r[10]!=='')?{progress:Number(r[10])||0}:{}),...(r[11]?{borrower:r[11]}:{}),...(r[12]?{dueDate:r[12]}:{}),...(r[13]?{finishedAt:r[13]}:{}),...(r[14]?{cover:r[14]}:{}),...(r[15]?{sourceUrl:r[15]}:{}),...(r[16]?{author:r[16]}:{}),...(r[17]?{publisher:r[17]}:{}),...(r[18]?{pages:r[18]}:{}),...(r[19]?{isbn:r[19]}:{}),...((r[20]!==undefined&&r[20]!=='')?{rating:Number(r[20])||0}:{})}), lastSyncKey:'sheet_last_sync_bookshelf' },
   { key:'profile', name:'👤 My Profile', cacheKey:'mff_profiles_cache_v1', tab:'Profiles', range:'A:N',
     headers:['ID','Photo','FirstName','LastName','BloodGroup','Address','Email','Phone','CreatedAt','UpdatedAt','Relation','BankAccounts','IDCard','Documents'],
     toRow:p=>[p.id,p.photo,p.firstName,p.lastName,p.bloodGroup,p.address,p.email,(p.phone?("'"+p.phone):''),p.createdAt,p.updatedAt,p.relation||'',JSON.stringify(p.bankAccounts||[]),(p.idCard?("'"+p.idCard):''),JSON.stringify(p.documents||[])],
@@ -524,10 +548,10 @@ const SYNC_TARGETS = [
     headers:['ID','Title','Category','Year','Kind','Target','Current','Unit','Link','Steps','Done','CreatedAt','UpdatedAt','Period','Due','Freq','Times','Checkins'],
     toRow:g=>[g.id,g.title||'',g.category||'',g.year||'',g.kind||'steps',g.target||0,g.current||0,g.unit||'',g.link||'',JSON.stringify(g.steps||[]),g.done?1:0,g.createdAt||'',g.updatedAt||'',g.period||'year',g.due?"'"+g.due:'',g.freq||'week',g.times||0,JSON.stringify(g.checkins||[])],
     fromRow:r=>{ let st=[]; try{const a=JSON.parse(r[9]||'[]');if(Array.isArray(a))st=a;}catch(e){} return {id:r[0],title:r[1]||'',category:r[2]||'',year:Number(r[3])||new Date().getFullYear(),kind:r[4]||'steps',target:Number(r[5])||0,current:Number(r[6])||0,unit:r[7]||'บาท',link:r[8]||'',steps:st,done:Number(r[10])?1:0,createdAt:r[11]||'',updatedAt:r[12]||'',period:r[13]==='month'?'month':'year',...(()=>{let ck=[];try{const a=JSON.parse(r[17]||'[]');if(Array.isArray(a))ck=a;}catch(e){} return glX({due:r[14]||'',freq:r[15]||'week',times:Number(r[16])||0,checkins:ck});})()}; }, lastSyncKey:'sheet_last_sync_goals' },
-  { key:'wishlist', name:'🛒 Wish List หนังสือ', cacheKey:'mff_wishlist_cache_v1', tab:'Wishlist', range:'A:H',
-    headers:['ID','Title','Author','Year','Status','BoughtAt','CreatedAt','UpdatedAt'],
-    toRow:w=>[w.id,w.title||'',w.author||'',w.year||'',w.status==='bought'?'bought':'want',w.boughtAt||'',w.createdAt||'',w.updatedAt||''],
-    fromRow:r=>({id:r[0],title:r[1]||'',author:r[2]||'',year:Number(r[3])||new Date().getFullYear(),status:r[4]==='bought'?'bought':'want',boughtAt:r[5]||'',createdAt:r[6]||'',updatedAt:r[7]||''}), lastSyncKey:'sheet_last_sync_wishlist' },
+  { key:'wishlist', name:'🛒 Wish List หนังสือ', cacheKey:'mff_wishlist_cache_v1', tab:'Wishlist', range:'A:I',
+    headers:['ID','Title','Author','Year','Status','BoughtAt','CreatedAt','UpdatedAt','CoverURL'],
+    toRow:w=>[w.id,w.title||'',w.author||'',w.year||'',w.status==='bought'?'bought':'want',w.boughtAt||'',w.createdAt||'',w.updatedAt||'',(w.cover&&!/^data:/i.test(w.cover))?w.cover:''],
+    fromRow:r=>({id:r[0],title:r[1]||'',author:r[2]||'',year:Number(r[3])||new Date().getFullYear(),status:r[4]==='bought'?'bought':'want',boughtAt:r[5]||'',createdAt:r[6]||'',updatedAt:r[7]||'',...(r[8]?{cover:r[8]}:{})}), lastSyncKey:'sheet_last_sync_wishlist' },
   { key:'diary', name:'📔 My Diary', cacheKey:'mff_diary_cache_v1', tab:'Diary', range:'A:H',
     headers:['ID','Date','Title','Body','Mood','CreatedAt','UpdatedAt','Color'],
     toRow:e=>[e.id,"'"+(e.date||''),drGuard(e.title),drGuard(e.body),e.mood||0,e.createdAt||'',e.updatedAt||'',e.color||''],
