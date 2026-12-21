@@ -1744,6 +1744,8 @@ function wireShelfEvents(){
   document.querySelectorAll('[data-shelf-view]').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('mbk_shelf_view_'+b.dataset.shelfView,b.dataset.mode);}catch(e){}render();}));
   document.getElementById('mbkGoalBtn')?.addEventListener('click',openGoalModal);
   document.querySelectorAll('[data-edit]').forEach(btn=>btn.addEventListener('click',()=>openBookModal(btn.dataset.edit)));
+  // ปกหนังสือในชั้นอ่านทั้ง 3 หมวดต้องเปิดรายละเอียด ไม่ใช่เปิดตัวอ่าน
+  document.querySelectorAll('[data-bookdetail]').forEach(btn=>btn.addEventListener('click',()=>openShelfBookDetail(btn.dataset.bookdetail)));
   document.querySelectorAll('[data-read]').forEach(btn=>btn.addEventListener('click',()=>openBookReader(btn.dataset.read)));
   document.querySelectorAll('[data-lib]').forEach(btn=>btn.addEventListener('click',()=>toggleLibrary(btn.dataset.lib)));
   document.querySelectorAll('[data-dlbook]').forEach(btn=>btn.addEventListener('click',()=>{const b=books.find(x=>x.id===btn.dataset.dlbook);if(b)downloadDriveFile({id:bookDriveId(b),name:b.driveFileName||b.title||'book.pdf',mimeType:b.mimeType||''},btn);}));
