@@ -207,6 +207,47 @@ html[data-theme="dark"] .primary,html[data-theme="dark"] .menu.menu-grid button.
 html[data-theme="dark"] .hero{box-shadow:0 8px 24px #0006}
 </style><script src="../themes.js"></script><script>(function(){try{if(localStorage.getItem('mff_theme_v1'))return;var mq=matchMedia('(prefers-color-scheme: dark)');var f=function(){document.documentElement.setAttribute('data-theme',mq.matches?'dark':'navy');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',mq.matches?'#12151C':'#072340');};f();document.addEventListener('DOMContentLoaded',f);if(mq.addEventListener)mq.addEventListener('change',f);}catch(e){}})();</script><script>window.TC=function(n,f){try{return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||f}catch(e){return f}};</script>
 <style id="mff-no-flash">html{overscroll-behavior-y:contain;touch-action:manipulation}button,a,[role=button],.back{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}button,[role=button],.back,.hm-menu a{-webkit-user-select:none;user-select:none}</style><script src="../icon-system.js"></script><style id="mff-unify-hero">header.hero h1{font-size:19px!important;line-height:1.25!important}header.hero p:not(.eyebrow){font-size:12.5px!important;line-height:1.45!important}</style><link rel="stylesheet" href="../apple-ui.css"><link rel="stylesheet" href="../apple-plan.css">
+<style id="dca-family-layout">
+#dcaFamily .fund-table{table-layout:auto;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+#dcaFamily .fund-table th,#dcaFamily .fund-table td{width:auto;padding:10px 8px;text-align:right;vertical-align:middle;border-bottom:1px solid var(--line);overflow-wrap:normal}
+#dcaFamily .fund-table th:first-child,#dcaFamily .fund-table td:first-child{text-align:left}
+#dcaFamily .fund-table tr:last-child td{border-bottom:0}
+#dcaFamily .subhead{margin:20px 0 8px}
+#dcaFamily input[type=number]{text-align:right}
+@media(min-width:721px){
+ #dcaFamily .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #dcaFamily .fund-table td:first-child{width:36%}
+ #dcaFamily td input{width:92px}
+}
+@media(max-width:720px){
+ #dcaFamily .actions>*{flex:1 1 140px;min-height:44px}
+ #dcaFamily .fund-table{font-size:12px}
+ #dcaFamily .fund-table th,#dcaFamily .fund-table td{padding:9px 6px}
+ #dcaFamily table:has(#dfRows),#dfRows{display:block}
+ #dcaFamily table:has(#dfRows) thead{display:none}
+ #dfRows tr{display:grid;grid-template-columns:1fr 1fr 1fr 40px;gap:6px 8px;padding:10px;border-bottom:1px solid var(--line)}
+ #dfRows tr:last-child{border-bottom:0}
+ #dcaFamily #dfRows td{display:block;border:0;padding:0;min-width:0;text-align:left}
+ #dfRows td:nth-child(1){grid-column:1/4;grid-row:1}
+ #dfRows td:nth-child(2){display:none!important}
+ #dfRows td:nth-child(6){grid-column:4;grid-row:1;text-align:right}
+ #dfRows td:nth-child(3)::before{content:'น้ำหนัก %'}
+ #dfRows td:nth-child(4)::before{content:'ผลตอบแทน %'}
+ #dfRows td:nth-child(5)::before{content:'ซื้อ/เดือน'}
+ #dfRows td::before{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
+ #dfRows td.df-buy{grid-column:3/5;text-align:right;font-weight:700;line-height:40px}
+ #dfRows td.df-buy::before{line-height:1.4}
+ #dfRows input{width:100%;min-height:40px;font-size:16px}
+}
+#dcaFamily .df-remove{width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink-soft);font:600 18px/1 'Noto Sans Thai',sans-serif;cursor:pointer}
+#dfFinanceList{max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:12px}
+#dfFinanceList label{min-height:44px;font-size:13px;line-height:1.5;cursor:pointer}
+#dfFinanceList label:last-child{border-bottom:0!important}
+#dfFinanceList input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--primary)}
+#dfFinanceList span{min-width:0;overflow-wrap:anywhere}
+#dfImportSelected{width:100%}
+@media(min-width:721px){#dfImportSelected{width:auto}}
+</style>
 </head><body>
 <header class="hero"><div class="top"><button class="back" onclick="location.href='../index.html'" aria-label="กลับหน้าหลัก">‹</button><div><p class="eyebrow">My Plan</p><h1>วางแผนการเงินครอบครัว</h1><p>วางแผนภาษี ประกันสังคม บ้าน รถ บัตรเครดิต เงินปันผล การลงทุน และเกษียณในที่เดียว</p></div></div></header>
 <main class="wrap"><button type="button" id="myPlanBack" class="secondary hidden" style="margin:0 0 14px;min-height:44px" aria-label="กลับไปหน้า My Plan">‹ กลับไปหน้า My Plan</button><nav class="menu menu-grid" aria-label="เลือกโปรแกรม"><div class="menu-title">โปรแกรมคำนวณ<small>เลือกเครื่องมือที่ต้องการวางแผน</small></div>
