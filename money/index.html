@@ -47,13 +47,7 @@ body.mff-hide-money .mff-money-summary-wrap .amt{filter:blur(7px);user-select:no
 html[data-theme="dark"]{--mm-ink:#edf3fb;--mm-muted:#aab6c7;--mm-line:rgba(255,255,255,.12);--mm-card:#1b2432}
 body{background:var(--bg)!important}
 .mff-app{max-width:520px!important;padding-bottom:34px!important}
-.mff-hero-wrap{background:linear-gradient(145deg,#103a68,#1769b8 65%,#3c91d5)!important;color:#fff!important;border-radius:0 0 30px 30px!important;padding-bottom:24px!important;box-shadow:0 12px 28px rgba(12,55,105,.18)}
-.mff-hero-wrap .mff-topbar,.mff-hero-wrap .mff-hero{color:#fff!important}
-.mff-hero-wrap .back{color:#fff!important}
-.mff-hero-wrap .eyebrow{color:rgba(255,255,255,.76)!important;letter-spacing:.12em}
-.mff-hero-wrap h1{font-size:22px!important;font-weight:700!important}
 .hm-sum{margin:18px 16px 0!important}
-.hm-card{background:linear-gradient(135deg,#123a66,#1769b8 70%,#2e83c8)!important;border:1px solid rgba(255,255,255,.18);border-radius:24px!important;padding:21px!important;box-shadow:0 14px 30px rgba(18,66,115,.18)!important}
 .hm-head{font-size:12px!important;color:rgba(255,255,255,.78)!important}
 .hm-big{font-size:clamp(30px,8vw,38px)!important;letter-spacing:-.8px;margin:5px 0 17px!important}
 .hm-row{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
@@ -101,7 +95,6 @@ body{background:var(--bg)!important}
 @media(max-width:360px){.hm-row{gap:5px!important}.hm-row>div{padding:8px 6px!important}.mm-donut{width:106px;height:106px;flex-basis:106px}.mm-donut-wrap{gap:12px}}
 
 /* my-money-balance-v2 */
-html body .mff-hero-wrap h1{color:#fff!important}
 .mm-kpis{height:100%}
 html body #privacyEye{right:16px!important}
 .mm-kpis{grid-auto-rows:1fr}
@@ -126,8 +119,7 @@ html body #privacyEye{right:16px!important}
  .mm-legend-row,.mm-legend-row b{font-size:12px}
 }
 </style>
-<link rel="stylesheet" href="../modern-ui.css">
-<link rel="stylesheet" href="../header.css">
+<style>@media(min-width:700px){html body.mff-page-money .mff-app{max-width:var(--desk-w,900px)!important}}</style>
 </head>
 <body class="mff-page-money">
 <button id="privacyEye" type="button" aria-label="ซ่อนหรือแสดงตัวเลข" title="ซ่อนหรือแสดงตัวเลข">👁</button>
