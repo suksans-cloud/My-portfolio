@@ -1,0 +1,16 @@
+/* หัวข้อด้านบนแบบเดียวกับหน้าแรก ใช้ทุกโมดูล */
+html body :is(.mff-hero-wrap,.hero,.pf-hero){
+ background:linear-gradient(145deg,#103a68,#1769b8 68%,#3c91d5)!important;
+ border-radius:0 0 30px 30px!important;box-shadow:0 12px 28px rgba(12,55,105,.15)!important}
+html body :is(.mff-hero-wrap,.hero,.pf-hero) :is(h1,p,a,span,small,.back,.eyebrow,svg),
+html body :is(.mff-hero-wrap,.hero,.pf-hero) [class*="-bar"] button,
+html body .hero .back::before,html body .hero .back::after{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body :is(.mff-hero-wrap,.hero,.pf-hero) h1{font-size:25px!important;line-height:1.3!important;white-space:normal!important}
+html body .hero{padding-bottom:26px!important;margin-bottom:6px}
+html body .pf-hero{padding-bottom:18px!important}
+/* Calendar: เฉพาะแถบชื่อ */
+html body.mff-page-calendar .top>.bar{background:linear-gradient(145deg,#103a68,#1769b8 68%,#3c91d5);margin:calc(-14px - env(safe-area-inset-top,0px)) -14px 8px;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 14px;height:auto;flex:none;border-radius:0 0 30px 30px}
+html body.mff-page-calendar .top>.bar :is(h1,.ib){color:#fff!important}
+/* My Money บนแท็บเล็ต/หน้าต่างแคบ ไม่ให้เป็นคอลัมน์มือถือ */
+@media(min-width:700px){html body.mff-page-money .mff-app{max-width:var(--desk-w,900px)!important}}
+html body .pf-hero div{color:#fff!important}
