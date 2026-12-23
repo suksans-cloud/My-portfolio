@@ -1,0 +1,88 @@
+/* My Family Funds — Modern UI refresh v1
+   Visual-only layer. Does not alter application data, calculations, storage or sync logic. */
+:root{--mff-modern-blue:#1769d2;--mff-modern-radius:20px;--mff-modern-shadow:0 8px 24px rgba(26,52,86,.065)}
+html body{background:var(--bg,#f4f6fb);color:var(--ink,#192338);-webkit-font-smoothing:antialiased}
+html body button,html body a{ -webkit-tap-highlight-color:transparent }
+html body button{transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+html body button:active{transform:scale(.985)}
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),html body select,html body textarea{border-radius:12px}
+html body :focus-visible{outline-color:var(--a-accent,var(--mff-modern-blue))}
+
+/* Home dashboard */
+html body.mff-page-home .mff-hero-wrap{background:linear-gradient(145deg,#103a68,#1769b8 68%,#3c91d5)!important;border-radius:0 0 30px 30px;box-shadow:0 12px 28px rgba(12,55,105,.15)}
+html body.mff-page-home .mff-hero-wrap,html body.mff-page-home .mff-hero-wrap *{color:#fff}
+html body.mff-page-home .hm-menu{border:1px solid var(--line);border-radius:24px;box-shadow:var(--mff-modern-shadow);padding:18px 12px 14px;gap:14px 6px}
+html body.mff-page-home .hm-menu a{min-height:104px;justify-content:flex-start;padding:8px 4px;border-radius:16px}
+html body.mff-page-home .hm-menu a:active{background:var(--bg)}
+html body.mff-page-home .hm-menu strong{font-size:12.5px;font-weight:700;color:var(--ink)}
+html body.mff-page-home .hm-menu small.s{color:var(--ink-faint)}
+html body.mff-page-home .hm-mt{color:var(--ink)}
+html body.mff-page-home .hm-mt small{color:var(--ink-soft)}
+html body.mff-page-home .hm-ico{box-shadow:0 5px 14px rgba(24,58,104,.08);border-radius:16px}
+
+/* My Plan + My Tools: clearer tool selection and spacious calculator cards */
+html body.mff-page-plan .hero,html body.mff-page-tools .hero{background:linear-gradient(145deg,#103a68,#1769b8 68%,#3c91d5)!important;padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:30px}
+html body.mff-page-plan .wrap,html body.mff-page-tools .wrap{max-width:1120px}
+html body.mff-page-plan .menu,html body.mff-page-tools .menu{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+html body.mff-page-plan .menu button,html body.mff-page-tools .menu button{border:1px solid var(--line);border-radius:19px;padding:16px 14px;box-shadow:var(--mff-modern-shadow);min-height:116px}
+html body.mff-page-plan .menu button.active,html body.mff-page-tools .menu button.active{border-color:var(--a-accent,#1769d2);box-shadow:0 0 0 2px color-mix(in srgb,var(--a-accent,#1769d2) 16%,transparent),var(--mff-modern-shadow)}
+html body.mff-page-plan .ico,html body.mff-page-tools .ico{border-radius:15px}
+html body.mff-page-plan .panel,html body.mff-page-tools .panel{border:1px solid var(--line);border-radius:22px;box-shadow:var(--mff-modern-shadow);padding:22px}
+html body.mff-page-plan .panelhead,html body.mff-page-tools .panelhead{margin-bottom:18px}
+html body.mff-page-plan .field,html body.mff-page-tools .field{border-radius:14px}
+html body.mff-page-plan .resultrow,html body.mff-page-tools .resultrow{border-radius:12px}
+html body.mff-page-plan .big,html body.mff-page-tools .big{letter-spacing:-.02em}
+
+/* My Portfolio: preserve charts, fund data and Google Sheets controls; refine surfaces only */
+html body.mff-page-portfolio .topbar{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+html body.mff-page-portfolio .panel,html body.mff-page-portfolio .asset-allocation-panel{border-radius:22px}
+html body.mff-page-portfolio .panel:not(.asset-allocation-panel){border:1px solid var(--line);box-shadow:var(--mff-modern-shadow)}
+html body.mff-page-portfolio .btn,html body.mff-page-portfolio button{border-radius:12px}
+html body.mff-page-portfolio .field{border-radius:14px}
+
+/* My Bookshelf: book cards and shelf controls */
+html body.mff-page-bookshelf .mff-app{padding-bottom:34px}
+html body.mff-page-bookshelf .mff-hero-wrap{border-radius:0 0 28px 28px;box-shadow:0 10px 24px rgba(26,52,86,.08)}
+html body.mff-page-bookshelf .mff-app button{border-radius:12px}
+html body.mff-page-bookshelf .mff-app input,html body.mff-page-bookshelf .mff-app select{border-radius:12px}
+
+/* My Calendar: lighten the calendar canvas while keeping all event and sync actions intact */
+html body.mff-page-calendar{background:var(--bg,#f4f6fb)!important;color:var(--ink,#192338)!important}
+html body.mff-page-calendar .top{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+html body.mff-page-calendar .bar h1{font-size:19px}
+html body.mff-page-calendar .ib{color:var(--a-accent,#1769d2)}
+html body.mff-page-calendar .nav{background:var(--surface,#fff);color:var(--ink,#192338);border:1px solid var(--line);border-radius:15px;box-shadow:var(--mff-modern-shadow)}
+html body.mff-page-calendar .nav .today{background:var(--a-accent,#1769d2);color:#fff;border-radius:11px}
+html body.mff-page-calendar .dow{color:var(--ink-soft,#718096)}
+html body.mff-page-calendar .grid{background:var(--surface,#fff);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+html body.mff-page-calendar .d{color:var(--ink,#192338)}
+html body.mff-page-calendar .d.out{color:var(--ink-faint,#9aa3b2)}
+html body.mff-page-calendar .sheet{border-radius:24px 24px 0 0;box-shadow:0 -8px 28px rgba(26,52,86,.07)}
+html body.mff-page-calendar .ev{border-radius:15px;box-shadow:0 4px 12px rgba(20,35,60,.08)}
+html body.mff-page-calendar .fab{box-shadow:0 8px 22px rgba(23,105,210,.28)}
+
+/* My Diary */
+html body.mff-page-diary .mff-app,html body.mff-page-notes .mff-app,html body.mff-page-profile .mff-app{padding-bottom:36px}
+html body.mff-page-diary .dr-card{border:1px solid var(--line);border-radius:17px;box-shadow:0 4px 14px rgba(26,52,86,.035);padding:14px 15px}
+html body.mff-page-diary .dr-stats .dr-stat{border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 14px rgba(26,52,86,.035)}
+html body.mff-page-diary .dr-sheet{border-radius:24px 24px 0 0}
+html body.mff-page-diary .dr-btn{border-radius:12px}
+
+/* My Notes */
+html body.mff-page-notes .nt-card{border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 14px rgba(26,52,86,.035);padding:13px 14px;margin-bottom:10px}
+html body.mff-page-notes .nt-chip{border-radius:999px}
+html body.mff-page-notes .nt-sheet{border-radius:24px 24px 0 0}
+html body.mff-page-notes .nt-btn{border-radius:12px}
+
+/* My Profile */
+html body.mff-page-profile .pf-menu{border:1px solid var(--line);border-radius:23px;box-shadow:var(--mff-modern-shadow);padding:20px 12px 16px}
+html body.mff-page-profile .pf-menu a{min-height:112px;justify-content:flex-start;padding:8px 4px;border-radius:16px}
+html body.mff-page-profile .pf-ico{width:62px;height:62px;border-radius:18px;box-shadow:0 5px 14px rgba(26,52,86,.06)}
+
+@media(max-width:760px){
+ html body.mff-page-plan .menu,html body.mff-page-tools .menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ html body.mff-page-plan .menu button,html body.mff-page-tools .menu button{min-height:104px;padding:13px 11px}
+ html body.mff-page-plan .panel,html body.mff-page-tools .panel{padding:16px;border-radius:19px}
+ html body.mff-page-portfolio .topbar{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+}
+@media(prefers-reduced-motion:reduce){html body button{transition:none}}
